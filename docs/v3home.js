@@ -41,6 +41,10 @@
     { label: 'Word Chain', href: 'word_chain/index.html', color: '#0d9488', icon: 'fa-link', cat: GAMES },
     { label: '20 Questions', href: 'twenty_questions/index.html', color: '#2563eb', icon: 'fa-question', cat: GAMES },
     { label: 'Balloon Words', href: 'balloon_words/index.html', color: '#0ea5e9', icon: 'fa-spell-check', cat: GAMES },
+    { label: 'Word Wheel', href: 'word_wheel/index.html', color: '#7c3aed', icon: 'fa-circle-notch', cat: GAMES },
+    { label: 'Safe Squares', href: 'safe_squares/index.html', color: '#059669', icon: 'fa-flag', cat: GAMES },
+    { label: 'Score Keeper', href: 'score_keeper/index.html', color: '#f59e0b', icon: 'fa-trophy', cat: TOOLS },
+    { label: 'World Clock', href: 'world_clock/index.html', color: '#0284c7', icon: 'fa-earth-asia', cat: TOOLS },
     { label: 'Lyric Pad', href: 'lyric_pad/index.html', color: '#e11d48', icon: 'fa-pen-nib', cat: LEARN },
     { label: 'Day in History', href: 'on_this_day/index.html', color: '#ca8a04', icon: 'fa-calendar-day', cat: LEARN },
     { label: 'Route Viewer', href: 'RouteViewer/index.html', color: '#16a34a', icon: 'fa-route', cat: MAPS },
@@ -108,7 +112,7 @@
   ];
 
   // Older projects are hidden from the site. Add a project's href here to show it again.
-  const SHOWN_PROJECTS = new Set(['dont_say_it_out/index.html', 'toolkit/index.html', 'class_toolkit/index.html', 'music_finder/index.html', 'make_24/index.html', 'perfect_second/index.html', 'zones/index.html', 'sudoku/index.html', 'book_finder/index.html', 'world_radio/index.html', 'wiki_race/index.html', 'geo_quiz/index.html', 'trivia_night/index.html', 'lyric_pad/index.html', 'on_this_day/index.html', 'word_ladder/index.html', 'higher_lower/index.html', 'guess_year/index.html', 'song_quiz/index.html', 'buzzer/index.html', 'dice/index.html', 'board_games/index.html', 'copy_cat/index.html', 'reaction_duel/index.html', 'code_breaker/index.html', 'categories/index.html', 'truth_or_dare/index.html', 'word_chain/index.html', 'twenty_questions/index.html', 'balloon_words/index.html']);
+  const SHOWN_PROJECTS = new Set(['dont_say_it_out/index.html', 'toolkit/index.html', 'class_toolkit/index.html', 'music_finder/index.html', 'make_24/index.html', 'perfect_second/index.html', 'zones/index.html', 'sudoku/index.html', 'book_finder/index.html', 'world_radio/index.html', 'wiki_race/index.html', 'geo_quiz/index.html', 'trivia_night/index.html', 'lyric_pad/index.html', 'on_this_day/index.html', 'word_ladder/index.html', 'higher_lower/index.html', 'guess_year/index.html', 'song_quiz/index.html', 'buzzer/index.html', 'dice/index.html', 'board_games/index.html', 'copy_cat/index.html', 'reaction_duel/index.html', 'code_breaker/index.html', 'categories/index.html', 'truth_or_dare/index.html', 'word_chain/index.html', 'twenty_questions/index.html', 'balloon_words/index.html', 'word_wheel/index.html', 'safe_squares/index.html', 'score_keeper/index.html', 'world_clock/index.html']);
   const PROJECTS = ALL_PROJECTS.filter((project) => SHOWN_PROJECTS.has(project.href));
 
   const CITY = { name: 'Sydney', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney' };
@@ -220,6 +224,7 @@
     const frame = el('iframe');
     frame.src = url;
     frame.title = label;
+    frame.allowFullscreen = true; // apps with a big-screen view can fill the screen
     sheetFrame.replaceChildren(frame);
     $('sheet-title').textContent = label;
     $('sheet-newtab').href = url;

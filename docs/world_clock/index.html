@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>World Clock</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261205">
+  <link rel="stylesheet" href="clock.css">
+</head>
+<body>
+  <main class="app app-wide">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>World Clock</h1>
+      <p class="note">The time around the world, and a quick way to find a meeting time that suits everyone.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="World Clock">
+      <button type="button" role="tab" id="tab-clocks" data-tab="clocks" aria-controls="panel-clocks">Clocks</button>
+      <button type="button" role="tab" id="tab-meet" data-tab="meet" aria-controls="panel-meet">Meeting finder</button>
+    </div>
+
+    <!-- Clocks -->
+    <section class="panel" id="panel-clocks" role="tabpanel" aria-labelledby="tab-clocks">
+      <div class="wc-top">
+        <div class="segmented wc-format" id="format" role="group" aria-label="Clock style">
+          <button type="button" data-value="12">12-hour</button>
+          <button type="button" data-value="24">24-hour</button>
+        </div>
+        <button type="button" class="primary wc-big" id="open-stage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          Big screen
+        </button>
+      </div>
+
+      <ul class="wc-list" id="clocks"></ul>
+
+      <div class="group wc-plan">
+        <div class="row">
+          <label class="row-label" for="shift">Plan a time</label>
+          <button type="button" class="text-button" id="now" hidden>Back to now</button>
+        </div>
+        <input type="range" id="shift" min="-48" max="48" step="1" value="0" aria-describedby="shift-text">
+        <p class="note" id="shift-text">Slide to see the time in every city earlier or later.</p>
+      </div>
+
+      <div class="group">
+        <label class="row-label" for="search">Add a city</label>
+        <input class="field" id="search" type="search" placeholder="Search for a city, like Paris or Auckland" autocomplete="off" spellcheck="false">
+        <ul class="wc-results" id="results"></ul>
+      </div>
+    </section>
+
+    <!-- Meeting finder -->
+    <section class="panel" id="panel-meet" role="tabpanel" aria-labelledby="tab-meet" hidden>
+      <div class="group">
+        <label class="row" for="meet-date">
+          <span class="row-label">Day</span>
+          <input class="field wc-date" id="meet-date" type="date">
+        </label>
+        <p class="note" id="meet-summary"></p>
+        <div class="wc-legend">
+          <span><i class="is-work"></i>Working hours, 9 to 5</span>
+          <span><i class="is-awake"></i>Awake, 7 to 9 and 5 to 10</span>
+          <span><i class="is-night"></i>Night</span>
+        </div>
+      </div>
+      <div class="wc-grid-wrap">
+        <div class="wc-grid" id="grid" role="grid" aria-label="Hours in each city"></div>
+      </div>
+      <div class="group" id="picked" hidden>
+        <span class="row-label" id="picked-title"></span>
+        <ul class="wc-picked" id="picked-list"></ul>
+        <button type="button" class="secondary" id="copy-picked">Copy times</button>
+      </div>
+      <p class="note">Your cities come from the Clocks tab. Tap an hour to see it in every city.</p>
+    </section>
+  </main>
+
+  <section id="stage" aria-label="World clocks on the big screen">
+    <div class="wc-stage" id="stage-clocks"></div>
+  </section>
+
+  <script src="../v3tools.js?v=20261205"></script>
+  <script src="../v3keys.js?v=20261205"></script>
+  <script src="../v3play.js?v=20261205"></script>
+  <script src="../v3stage.js?v=20261205"></script>
+  <script src="clock.js"></script>
+</body>
+</html>

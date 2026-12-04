@@ -1,0 +1,54 @@
+/* Word Wheel */
+
+.ww-progress { display: flex; flex-direction: column; gap: 6px; }
+.ww-bar { height: 8px; overflow: hidden; border-radius: 4px; background: var(--fill); }
+.ww-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--blue); transition: width 0.4s ease; }
+
+.ww-entry { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 52px; font-size: clamp(30px, 8vw, 40px); font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; }
+.ww-entry .is-centre { color: var(--blue); }
+.ww-entry .ww-caret { width: 3px; height: 1em; margin-left: 2px; border-radius: 2px; background: var(--blue); animation: ww-blink 1s steps(1) infinite; }
+.ww-entry.is-shake { animation: ww-shake 0.35s; }
+@keyframes ww-blink { 50% { opacity: 0; } }
+@keyframes ww-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.ww-message { min-height: 1.4em; }
+
+/* The wheel: eight letters around one in the middle */
+.ww-wheel { position: relative; width: min(84vw, 340px, 44dvh); aspect-ratio: 1; margin-inline: auto; }
+.ww-wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ww-seg { fill: var(--fill); stroke: var(--bg); stroke-width: 3; cursor: pointer; transition: fill 0.15s; }
+.ww-seg:hover { fill: var(--fill-strong); }
+.ww-seg.is-used { fill: color-mix(in srgb, var(--blue) 22%, var(--fill)); }
+.ww-centre { fill: var(--blue); stroke: var(--bg); stroke-width: 3; cursor: pointer; }
+.ww-centre.is-used { fill: color-mix(in srgb, var(--blue) 60%, var(--bg)); }
+.ww-letter { fill: var(--text); font-size: 30px; font-weight: 700; text-anchor: middle; dominant-baseline: central; text-transform: uppercase; pointer-events: none; }
+.ww-letter.is-centre { fill: #fff; font-size: 36px; }
+.ww-letter.is-used { opacity: 0.35; }
+.ww-hit { fill: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ww-hit:focus-visible { outline: none; }
+.ww-hit:focus-visible + .ww-ring { stroke: var(--blue); }
+.ww-ring { fill: none; stroke: transparent; stroke-width: 3; pointer-events: none; }
+
+.ww-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 420px); margin-inline: auto; }
+
+.ww-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ww-list li { padding: 5px 10px; border-radius: 8px; background: var(--fill); font-size: 15px; text-transform: capitalize; }
+.ww-list li.is-nine { background: var(--blue); color: #fff; font-weight: 700; }
+.ww-list li.is-bonus { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--muted); }
+.ww-list li.is-new { animation: ww-pop 0.35s ease-out; }
+.ww-all li { opacity: 0.55; }
+.ww-all li.is-found { opacity: 1; }
+.ww-all li.is-found::before { content: '\2713  '; }
+@keyframes ww-pop { from { transform: scale(0.6); opacity: 0; } }
+
+.ww-hints summary { cursor: pointer; }
+.ww-hint-table { display: grid; gap: 4px; overflow-x: auto; font-variant-numeric: tabular-nums; font-size: 14px; }
+.ww-hint-table div { display: contents; }
+.ww-hint-table span { padding: 4px 6px; border-radius: 6px; text-align: center; }
+.ww-hint-table .h { color: var(--muted); font-weight: 600; }
+.ww-hint-table .c { background: var(--fill); }
+.ww-hint-table .z { color: var(--muted); opacity: 0.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-entry.is-shake, .ww-list li.is-new, .ww-entry .ww-caret { animation: none; }
+}

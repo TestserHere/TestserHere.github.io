@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Word Wheel</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261205">
+  <link rel="stylesheet" href="../v3games.css?v=20261205">
+  <link rel="stylesheet" href="wheel.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>Word Wheel</h1>
+      <p class="note">Make words from the wheel. Every word uses the middle letter. Can you find the nine-letter word?</p>
+    </header>
+
+    <div class="segmented" id="mode" role="group" aria-label="Puzzle">
+      <button type="button" data-value="daily">Daily</button>
+      <button type="button" data-value="practice">Practice</button>
+    </div>
+
+    <div class="ww-progress">
+      <div class="game-bar">
+        <span class="round-info"><span id="rank">Warming up</span></span>
+        <span class="round-info"><span><strong id="found-count">0</strong> of <span id="total">0</span> words</span></span>
+      </div>
+      <div class="ww-bar" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+
+    <div class="ww-entry" id="entry" aria-live="polite" aria-label="Your word"></div>
+    <p class="message ww-message" id="message" role="status" aria-live="polite"></p>
+
+    <div class="ww-wheel" id="wheel" role="group" aria-label="Letters"></div>
+
+    <div class="ww-actions">
+      <button type="button" class="secondary" id="delete">Delete</button>
+      <button type="button" class="secondary" id="shuffle" aria-label="Shuffle the letters">Shuffle</button>
+      <button type="button" class="primary" id="enter">Enter</button>
+    </div>
+
+    <section class="group ww-found">
+      <div class="section-head">
+        <span class="row-label">Your words</span>
+        <span class="note" id="bonus-note"></span>
+      </div>
+      <ul class="ww-list" id="found"></ul>
+      <p class="note" id="found-empty">Words you find will show here.</p>
+    </section>
+
+    <details class="group ww-hints" id="hints">
+      <summary class="row-label">Hints</summary>
+      <p class="note">How many words are left, by first letter and length.</p>
+      <div class="ww-hint-table" id="hint-table"></div>
+    </details>
+
+    <div class="button-row">
+      <button type="button" class="secondary" id="share" hidden>Copy result</button>
+      <button type="button" class="secondary" id="reveal">Show all answers</button>
+      <button type="button" class="primary" id="new" hidden>New wheel</button>
+    </div>
+
+    <div class="result-banner" id="answers" hidden>
+      <h2 id="answers-title">All the answers</h2>
+      <p class="note">Ones you found are ticked.</p>
+      <ul class="ww-list ww-all" id="all-answers"></ul>
+    </div>
+  </main>
+
+  <script src="../v3tools.js?v=20261205"></script>
+  <script src="../v3daily.js?v=20261205"></script>
+  <script src="../v3keys.js?v=20261205"></script>
+  <script src="../v3play.js?v=20261205"></script>
+  <script src="words.js"></script>
+  <script src="wheel.js"></script>
+</body>
+</html>

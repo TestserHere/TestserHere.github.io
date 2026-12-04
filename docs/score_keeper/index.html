@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Score Keeper</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261205">
+  <link rel="stylesheet" href="score.css">
+</head>
+<body>
+  <main class="app app-wide">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>Score Keeper</h1>
+      <p class="note">Keep score for any game, quiz or class competition. Show it on the big screen.</p>
+    </header>
+
+    <button type="button" class="primary sk-big" id="open-stage">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      Show on big screen
+    </button>
+
+    <section class="group">
+      <div class="section-head">
+        <span class="row-label">Players and teams</span>
+        <span class="note" id="leader-note"></span>
+      </div>
+      <ul class="sk-list" id="players"></ul>
+      <p class="note" id="empty">Add players or teams to start.</p>
+      <form class="sk-add" id="add-form">
+        <label class="sr-only" for="add-name">Name</label>
+        <input class="field" id="add-name" maxlength="24" placeholder="Name of player or team" autocomplete="off">
+        <button type="submit" class="secondary">Add</button>
+      </form>
+      <div class="chips" id="quick">
+        <button type="button" class="chip" data-teams="2">2 teams</button>
+        <button type="button" class="chip" data-teams="3">3 teams</button>
+        <button type="button" class="chip" data-teams="4">4 teams</button>
+        <button type="button" class="chip" data-teams="6">6 teams</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="row"><span class="row-label">Points per tap</span></div>
+      <div class="segmented" id="step" role="group" aria-label="Points per tap">
+        <button type="button" data-value="1">1</button>
+        <button type="button" data-value="2">2</button>
+        <button type="button" data-value="5">5</button>
+        <button type="button" data-value="10">10</button>
+      </div>
+      <div class="row"><span class="row-label">Who wins</span></div>
+      <div class="segmented" id="goal" role="group" aria-label="Who wins">
+        <button type="button" data-value="high">Highest score</button>
+        <button type="button" data-value="low">Lowest score</button>
+      </div>
+      <label class="row" for="target">
+        <span class="row-label">Play to</span>
+        <input class="field sk-target" id="target" type="number" inputmode="numeric" min="1" max="100000" placeholder="No limit">
+      </label>
+      <p class="note">With a score to play to, the first to reach it wins.</p>
+    </section>
+
+    <div class="button-row">
+      <button type="button" class="secondary" id="undo" disabled>Undo</button>
+      <button type="button" class="secondary" id="reset">Reset scores</button>
+      <button type="button" class="secondary" id="clear">Remove all</button>
+    </div>
+
+    <section class="group" id="history-group" hidden>
+      <span class="row-label">Latest changes</span>
+      <ol class="sk-history" id="history"></ol>
+    </section>
+  </main>
+
+  <section id="stage" aria-label="Scores on the big screen">
+    <div class="sk-banner" id="stage-banner" hidden></div>
+    <div class="sk-tiles" id="tiles"></div>
+    <p class="sk-stage-hint keys-only" id="stage-hint">Keys: 1 to 9 add points, Shift with a number takes them away, U undoes.</p>
+  </section>
+
+  <div class="sk-win" id="win" hidden role="alert"></div>
+
+  <script src="../v3tools.js?v=20261205"></script>
+  <script src="../v3keys.js?v=20261205"></script>
+  <script src="../v3play.js?v=20261205"></script>
+  <script src="../v3stage.js?v=20261205"></script>
+  <script src="score.js"></script>
+</body>
+</html>

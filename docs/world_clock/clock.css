@@ -1,0 +1,87 @@
+/* World Clock */
+
+.wc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wc-format { width: 220px; }
+.wc-big { display: inline-flex; align-items: center; gap: 8px; }
+.wc-big svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.wc-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wc-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 10px 12px 14px; border-radius: 16px; background: var(--card); }
+.wc-row.is-home { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--blue) 45%, transparent); }
+.wc-sky { width: 36px; height: 36px; border-radius: 50%; }
+.wc-sky.is-day { background: radial-gradient(circle at 50% 50%, #ffd60a 0 38%, #87c5ff 40%); }
+.wc-sky.is-dawn { background: radial-gradient(circle at 50% 75%, #ff9f0a 0 34%, #ffb3a1 36% 60%, #8ab4f8 62%); }
+.wc-sky.is-dusk { background: radial-gradient(circle at 50% 75%, #ff6b3d 0 34%, #b05fd8 36% 60%, #3b3f8f 62%); }
+.wc-sky.is-night { background: radial-gradient(circle at 62% 38%, #1c1f4a 0 26%, transparent 27%), radial-gradient(circle at 48% 48%, #f2f2f7 0 34%, #1c1f4a 36%); }
+.wc-name { min-width: 0; }
+.wc-city { display: block; overflow: hidden; font-size: 18px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.wc-sub { display: block; overflow: hidden; font-size: 14px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.wc-time { font-size: clamp(28px, 7vw, 40px); font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.wc-time small { margin-left: 4px; font-size: 0.45em; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.wc-tools { display: grid; grid-template-columns: 30px 30px; gap: 2px; }
+.wc-tools .wc-del { grid-column: 2; }
+.wc-solo svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.wc-tools button { width: 30px; height: 26px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 16px; line-height: 1; }
+.wc-tools button:hover:not(:disabled) { background: var(--fill); color: var(--text); }
+.wc-tools button:disabled { opacity: 0.25; }
+.wc-tools .wc-del:hover { color: var(--red); }
+
+.wc-plan input[type="range"] { width: 100%; accent-color: var(--blue); }
+.wc-results { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.wc-results button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 6px; border: 0; border-bottom: 1px solid var(--line);
+  background: none; color: var(--text); font: inherit; text-align: left; }
+.wc-results button:hover, .wc-results button:focus-visible { background: var(--fill); }
+.wc-results span { color: var(--muted); font-size: 14px; white-space: nowrap; }
+
+/* ---------- Meeting finder ---------- */
+
+.wc-date { width: auto; }
+.wc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); }
+.wc-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 4px; vertical-align: -2px; }
+.is-work { background: #30d158; }
+.is-awake { background: color-mix(in srgb, #30d158 16%, var(--fill)); }
+.is-night { background: var(--fill); }
+
+.wc-grid-wrap { overflow-x: auto; padding-bottom: 4px; border-radius: 16px; background: var(--card); }
+.wc-grid { display: grid; grid-template-columns: minmax(110px, 160px) repeat(24, minmax(34px, 1fr)); min-width: max-content; padding: 10px; gap: 3px 2px; }
+.wc-grid .wc-label { position: sticky; left: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 4px 8px 4px 2px; background: var(--card);
+  font-size: 14px; font-weight: 600; line-height: 1.2; }
+.wc-grid .wc-label small { color: var(--muted); font-weight: 500; font-size: 12px; }
+.wc-cell { display: grid; place-items: center; min-height: 40px; padding: 0 2px; border: 0; border-radius: 6px; color: var(--text); font: 600 13px/1.1 inherit;
+  font-variant-numeric: tabular-nums; cursor: pointer; }
+.wc-cell.is-work { color: #04260f; }
+.wc-cell small { display: block; font-size: 10px; font-weight: 600; opacity: 0.75; }
+.wc-col-head { display: grid; place-items: center; padding: 4px 0; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 600 12px/1 inherit; cursor: pointer; }
+.wc-col-head.is-best { background: #30d158; color: #04260f; }
+.wc-grid .is-picked { outline: 3px solid var(--blue); outline-offset: -1px; }
+
+.wc-picked { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.wc-picked li { display: flex; justify-content: space-between; gap: 12px; }
+.wc-picked strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- Big screen ---------- */
+
+.wc-stage { --cols: 2; --rows: 2; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: clamp(8px, 1.6vmin, 18px); }
+.wc-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2cqmin; min-width: 0; min-height: 0; padding: 3cqmin; overflow: hidden;
+  border-radius: clamp(14px, 2.4vmin, 28px); background: var(--card); container-type: size; }
+.wc-tile.is-night-tile { background: color-mix(in srgb, #1c1f4a 55%, var(--card)); }
+.wc-face { width: min(50cqh, 78cqw); height: auto; flex: none; }
+.wc-face .rim { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+.wc-face .tick { stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.wc-face .tick.major { stroke: var(--text); stroke-width: 3; }
+.wc-face .h { stroke: var(--text); stroke-width: 6; stroke-linecap: round; }
+.wc-face .m { stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
+.wc-face .s { stroke: var(--red); stroke-width: 1.5; stroke-linecap: round; }
+.wc-face .pin { fill: var(--red); }
+.wc-tile-city { flex: none; max-width: 100%; overflow: hidden; font-size: clamp(14px, 8cqmin, 120px); font-weight: 700; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+.wc-tile-time { flex: none; font-size: clamp(20px, 12cqmin, 260px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.wc-tile-time small { margin-left: 0.15em; font-size: 0.4em; color: var(--muted); letter-spacing: 0; }
+.wc-tile { cursor: pointer; }
+.wc-tile-day { font-size: clamp(12px, 5cqmin, 56px); color: var(--muted); }
+
+/* One clock on its own: as big as the screen allows */
+.wc-stage.is-solo .wc-face { width: min(44cqh, 80cqw); }
+.wc-stage.is-solo .wc-tile-city { font-size: clamp(18px, 7cqmin, 120px); }
+.wc-stage.is-solo .wc-tile-time { font-size: clamp(40px, min(22cqh, 18cqw), 300px); }
+.wc-stage.is-solo .wc-tile-day { font-size: clamp(14px, 4.5cqmin, 56px); }

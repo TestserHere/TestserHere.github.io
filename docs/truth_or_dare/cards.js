@@ -122,7 +122,7 @@ window.TOD_SETS = {
   },
   spicy: {
     name: 'Spicy',
-    note: 'Bold questions and daring dares. Nothing NSFW.',
+    note: 'Bold questions and daring dares. Warning before you choose this!',
     truths: [
       'Who in this room would you most like to go on a date with?',
       'If you had to go on a date with someone in this room, where would you take them?', 'Who here would you trust to plan your perfect date?',

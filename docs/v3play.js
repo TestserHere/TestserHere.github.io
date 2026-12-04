@@ -7,9 +7,12 @@ window.V3Play = (function () {
   function segmented(root, current, onChange) {
     const buttons = Array.from(root.querySelectorAll('button[data-value]'));
     const show = (value) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === String(value))));
-    buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((b) => b.addEventListener('click', (event) => {
       show(b.dataset.value);
       onChange(b.dataset.value);
+      // After a mouse click or tap, let go of focus: otherwise Enter or Space would press this choice again
+      // (for example, starting a new game instead of checking a guess). Keyboard users keep their place.
+      if (event.detail > 0) b.blur();
     }));
     show(current);
     return show;

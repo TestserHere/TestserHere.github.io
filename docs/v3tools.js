@@ -45,7 +45,11 @@ window.V3Tools = (function () {
     }
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => show(tab.dataset.tab));
+      tab.addEventListener('click', (event) => {
+        show(tab.dataset.tab);
+        // After a mouse click or tap, let go of focus so Enter and Space go to the game, not back to this tab.
+        if (event.detail > 0) tab.blur();
+      });
       tab.addEventListener('keydown', (event) => {
         const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
         if (!step) return;
