@@ -190,45 +190,6 @@ body.has-now .app { padding-bottom: 110px; }
 .history .item-title { font-size: 15px; color: var(--muted); }
 .item.is-your-year { background: color-mix(in srgb, var(--blue) 10%, var(--card)); }
 
-/* ---------- Stargazing ---------- */
-.sky { display: flex; flex-direction: column; gap: 16px; }
-.sky-card { --glow: #6d5dfc; position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px; overflow: hidden; border-radius: 24px; background: radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 60%), linear-gradient(160deg, #0b1026, #1b1446 70%, #2a1b5c); color: #fff; }
-.sky-card::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 32% 68%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 56% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 52%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 30%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 44% 86%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 92% 82%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 22% 48%, #fff 50%, transparent 51%); opacity: 0.7; pointer-events: none; }
-.sky-card > * { position: relative; }
-.sky-card[data-level="excellent"] { --glow: #34d399; }
-.sky-card[data-level="good"] { --glow: #60a5fa; }
-.sky-card[data-level="fair"] { --glow: #a78bfa; }
-.sky-card[data-level="poor"], .sky-card[data-level="not-tonight"] { --glow: #64748b; }
-.sky-place { font-size: 14px; opacity: 0.8; }
-.sky-score { display: flex; align-items: baseline; gap: 6px; }
-.sky-score strong { font-size: 72px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.sky-score span { opacity: 0.7; }
-.sky-verdict { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-.sky-summary { margin: 0; opacity: 0.9; }
-.sky-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.sky-fact { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 16px; background: var(--card); }
-.sky-fact span { font-size: 13px; color: var(--muted); }
-.sky-fact strong { font-size: 19px; font-variant-numeric: tabular-nums; }
-.sky-moon { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; }
-.moon-art { grid-row: span 2; width: 40px; height: 40px; }
-.moon-dark { fill: var(--fill-strong); }
-.moon-lit { fill: #f4f1de; }
-.hours { display: flex; gap: 4px; height: 150px; overflow-x: auto; padding-bottom: 2px; }
-.hour { display: grid; grid-template-rows: 1fr auto auto; flex: 1 0 34px; gap: 4px; text-align: center; }
-.hour-track { position: relative; border-radius: 8px; background: var(--fill); overflow: hidden; }
-.hour-fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 8px; background: #64748b; }
-.hour-fill[data-level="excellent"] { background: #10b981; }
-.hour-fill[data-level="good"] { background: #3b82f6; }
-.hour-fill[data-level="fair"] { background: #8b5cf6; }
-.hour-label { font-size: 12px; font-weight: 600; }
-.hour-cloud { font-size: 11px; color: var(--muted); }
-.nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-.night { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px; border-radius: 14px; background: var(--fill); text-align: center; }
-.night strong { font-size: 26px; font-variant-numeric: tabular-nums; }
-.night[data-level="excellent"] strong { color: #10b981; }
-.night[data-level="good"] strong { color: #3b82f6; }
-.night[data-level="fair"] strong { color: #8b5cf6; }
-
 /* Geo Quiz hint switch */
 .hint-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .hint-modes { flex: 0 1 240px; }

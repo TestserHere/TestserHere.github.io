@@ -14,8 +14,8 @@
   gtag('config', 'G-9GT4E8Z0EL');
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
-  <link rel="stylesheet" href="../v3tools.css?v=20261121">
-  <link rel="stylesheet" href="../v3games.css?v=20261121">
+  <link rel="stylesheet" href="../v3tools.css?v=20261204">
+  <link rel="stylesheet" href="../v3games.css?v=20261204">
   <link rel="stylesheet" href="code.css">
 </head>
 <body>
@@ -27,10 +27,10 @@
 
     <div class="group">
       <div class="segmented" id="mode" role="group" aria-label="Mode">
-        <button type="button" data-value="solo">Solo</button>
-        <button type="button" data-value="daily">Daily</button>
-        <button type="button" data-value="duo">2 players</button>
+        <button type="button" data-value="marked">Colour by colour</button>
+        <button type="button" data-value="dots">Totals only</button>
       </div>
+      <p class="note" id="mode-note"></p>
       <div class="segmented" id="level" role="group" aria-label="Level">
         <button type="button" data-value="easy">Easy</button>
         <button type="button" data-value="normal">Normal</button>
@@ -38,18 +38,6 @@
       </div>
       <p class="note" id="level-note"></p>
     </div>
-
-    <!-- 2 players: the code maker picks a secret code -->
-    <section class="panel" id="maker" hidden>
-      <h2 class="cb-title">Code maker: pick a secret code</h2>
-      <p class="note">The code breaker looks away. Tap colours to make the code, then press Hide code and pass the device.</p>
-      <div class="cb-row cb-secret" id="maker-row"></div>
-      <div class="cb-palette" id="maker-palette"></div>
-      <div class="button-row">
-        <button type="button" class="secondary" id="maker-clear">Clear</button>
-        <button type="button" class="primary" id="maker-done" disabled>Hide code and start</button>
-      </div>
-    </section>
 
     <section class="panel" id="play">
       <div class="game-bar">
@@ -62,7 +50,8 @@
         <button type="button" class="secondary" id="undo">Delete</button>
         <button type="button" class="primary" id="check" disabled>Check</button>
       </div>
-      <p class="note cb-key"><span class="peg-hint is-exact"></span> right colour, right place &nbsp; <span class="peg-hint is-near"></span> right colour, wrong place</p>
+      <p class="note cb-key" id="key-marked"><span class="mark-hint is-exact"></span> right place &nbsp; <span class="mark-hint is-near"></span> wrong place &nbsp; <span class="mark-hint is-none"></span> not in the code</p>
+      <p class="note cb-key" id="key-dots" hidden><span class="peg-hint is-exact"></span> right colour, right place &nbsp; <span class="peg-hint is-near"></span> right colour, wrong place</p>
     </section>
 
     <div class="result-banner" id="done" hidden>
@@ -70,16 +59,14 @@
       <div class="cb-row cb-secret" id="done-code"></div>
       <p id="done-text"></p>
       <div class="button-row">
-        <button type="button" class="secondary" id="share" hidden>Copy result</button>
         <button type="button" class="primary" id="again">New code</button>
       </div>
     </div>
   </main>
 
-  <script src="../v3tools.js?v=20261121"></script>
-  <script src="../v3daily.js?v=20261121"></script>
-  <script src="../v3keys.js?v=20261121"></script>
-  <script src="../v3play.js?v=20261121"></script>
+  <script src="../v3tools.js?v=20261204"></script>
+  <script src="../v3keys.js?v=20261204"></script>
+  <script src="../v3play.js?v=20261204"></script>
   <script src="code.js"></script>
 </body>
 </html>

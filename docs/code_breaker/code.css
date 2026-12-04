@@ -30,3 +30,13 @@
 .cb-palette .peg { --size: clamp(42px, 11vw, 52px); font-size: 17px; touch-action: manipulation; }
 .cb-palette .peg:active { transform: scale(0.94); }
 .cb-palette .peg:disabled { opacity: 0.25; }
+
+/* Colour by colour: a bar under each guessed colour */
+.cb-board.is-marked .cb-line { grid-template-columns: 26px 1fr; padding-block: 8px; }
+.cb-cell { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.cb-mark { width: 100%; height: 6px; border-radius: 3px; background: transparent; }
+.cb-mark.is-exact, .mark-hint.is-exact { background: #30d158; }
+.cb-mark.is-near, .mark-hint.is-near { background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.cb-mark.is-none, .mark-hint.is-none { background: #8e8e93; }
+.mark-hint { display: inline-block; width: 22px; height: 6px; border-radius: 3px; vertical-align: 2px; }
+.cb-key[hidden] { display: none; }

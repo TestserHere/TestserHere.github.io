@@ -26,7 +26,6 @@
     { label: 'Wiki Race', href: 'wiki_race/index.html', color: '#475569', icon: 'fa-flag-checkered', cat: GAMES },
     { label: 'Geo Quiz', href: 'geo_quiz/index.html', color: '#059669', icon: 'fa-earth-americas', cat: GAMES },
     { label: 'Trivia Night', href: 'trivia_night/index.html', color: '#c026d3', icon: 'fa-circle-question', cat: GAMES },
-    { label: 'Daily Five', href: 'daily_five/index.html', color: '#f97316', icon: 'fa-calendar-check', cat: GAMES },
     { label: 'Word Ladder', href: 'word_ladder/index.html', color: '#0f766e', icon: 'fa-stairs', cat: GAMES },
     { label: 'Higher or Lower', href: 'higher_lower/index.html', color: '#2563eb', icon: 'fa-arrow-up-wide-short', cat: GAMES },
     { label: 'Guess the Year', href: 'guess_year/index.html', color: '#a16207', icon: 'fa-hourglass-half', cat: GAMES },
@@ -44,7 +43,6 @@
     { label: 'Balloon Words', href: 'balloon_words/index.html', color: '#0ea5e9', icon: 'fa-spell-check', cat: GAMES },
     { label: 'Lyric Pad', href: 'lyric_pad/index.html', color: '#e11d48', icon: 'fa-pen-nib', cat: LEARN },
     { label: 'Day in History', href: 'on_this_day/index.html', color: '#ca8a04', icon: 'fa-calendar-day', cat: LEARN },
-    { label: 'Stargazing', href: 'stargazing/index.html', color: '#4338ca', icon: 'fa-star', cat: LEARN },
     { label: 'Route Viewer', href: 'RouteViewer/index.html', color: '#16a34a', icon: 'fa-route', cat: MAPS },
     { label: 'Transport App', href: 'TransportApp/index.html', color: '#0ea5e9', icon: 'fa-bus', cat: MAPS },
     { label: 'Video Call', href: 'video_call/index.html', color: '#8b5cf6', icon: 'fa-video', cat: MEDIA },
@@ -110,7 +108,7 @@
   ];
 
   // Older projects are hidden from the site. Add a project's href here to show it again.
-  const SHOWN_PROJECTS = new Set(['dont_say_it_out/index.html', 'toolkit/index.html', 'class_toolkit/index.html', 'music_finder/index.html', 'make_24/index.html', 'perfect_second/index.html', 'zones/index.html', 'sudoku/index.html', 'book_finder/index.html', 'world_radio/index.html', 'wiki_race/index.html', 'geo_quiz/index.html', 'trivia_night/index.html', 'lyric_pad/index.html', 'on_this_day/index.html', 'stargazing/index.html', 'daily_five/index.html', 'word_ladder/index.html', 'higher_lower/index.html', 'guess_year/index.html', 'song_quiz/index.html', 'buzzer/index.html', 'dice/index.html', 'board_games/index.html', 'copy_cat/index.html', 'reaction_duel/index.html', 'code_breaker/index.html', 'categories/index.html', 'truth_or_dare/index.html', 'word_chain/index.html', 'twenty_questions/index.html', 'balloon_words/index.html']);
+  const SHOWN_PROJECTS = new Set(['dont_say_it_out/index.html', 'toolkit/index.html', 'class_toolkit/index.html', 'music_finder/index.html', 'make_24/index.html', 'perfect_second/index.html', 'zones/index.html', 'sudoku/index.html', 'book_finder/index.html', 'world_radio/index.html', 'wiki_race/index.html', 'geo_quiz/index.html', 'trivia_night/index.html', 'lyric_pad/index.html', 'on_this_day/index.html', 'word_ladder/index.html', 'higher_lower/index.html', 'guess_year/index.html', 'song_quiz/index.html', 'buzzer/index.html', 'dice/index.html', 'board_games/index.html', 'copy_cat/index.html', 'reaction_duel/index.html', 'code_breaker/index.html', 'categories/index.html', 'truth_or_dare/index.html', 'word_chain/index.html', 'twenty_questions/index.html', 'balloon_words/index.html']);
   const PROJECTS = ALL_PROJECTS.filter((project) => SHOWN_PROJECTS.has(project.href));
 
   const CITY = { name: 'Sydney', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney' };

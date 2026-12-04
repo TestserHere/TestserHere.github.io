@@ -173,7 +173,7 @@
     id: 'tod',
     title: 'Truth or Dare',
     steps: [
-      'Pick one or more card sets: Family (all ages), Friends (teens and up), Party (cheekier, for older teens and adults) or Icebreaker (classrooms and new groups).',
+      'Pick one or more card sets: Family (all ages), Friends (teens and up), Party (cheekier, for older teens and adults), Spicy (bold questions and daring dares, nothing NSFW) or Icebreaker (classrooms and new groups).',
       'Type the players’ names, one per line, if you’d like the game to keep track of turns. You can skip this.',
       'On your turn, choose Truth (answer a question honestly) or Dare (do a challenge). Random lets the game choose.',
       'Did it? Press Done. Too much? Press Skip. Either way it’s the next player’s turn.',
