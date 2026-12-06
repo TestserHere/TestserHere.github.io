@@ -1,0 +1,319 @@
+/* Affinity page - sits on the site's v3home.css (nav, footer, .section,
+   .form-card). The app's own fonts and colours are used for everything
+   about the app itself: Outfit for headings, Figtree for text, and the
+   dark-theme palette from the app for the preview window. */
+
+.affinity-page {
+  --af-ink: var(--text);
+  --af-soft: var(--muted);
+  --af-blue: #0A84FF;
+  /* the app's dark theme */
+  --af-canvas: #15171C;
+  --af-sidebar: #1A1D23;
+  --af-raised: #22252D;
+  --af-hairline: #2A2E37;
+  --af-bubble: #252932;
+  --af-text: #E9ECF1;
+  --af-muted: #8E96A3;
+  font-family: "Figtree", "Inter", system-ui, sans-serif;
+}
+
+.affinity-page h1,
+.affinity-page h2,
+.affinity-page h3 { font-family: "Outfit", "Inter", system-ui, sans-serif; }
+
+/* --- hero ---------------------------------------------------------------- */
+
+.af-hero { padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px); overflow: hidden; }
+
+.af-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.af-hero-text h1 {
+  font-size: clamp(56px, 9vw, 104px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin: 0 0 20px;
+}
+
+.af-lede {
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.5;
+  max-width: 34ch;
+  margin: 0 0 28px;
+  color: var(--af-ink);
+}
+
+.af-button {
+  display: inline-block;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--af-blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.af-button:hover { background: #2f95ff; transform: translateY(-1px); }
+.af-button:focus-visible,
+.af-swatch:focus-visible,
+.af-replay:focus-visible { outline: 3px solid var(--af-blue); outline-offset: 3px; }
+
+.af-note { margin: 14px 0 0; font-size: 14px; color: var(--af-soft); }
+
+/* --- the preview window ---------------------------------------------------- */
+
+.af-demo { margin: 0; }
+
+.af-window {
+  --accent: #0A84FF;
+  --accent-top: #3D9DFF;
+  border-radius: 14px;
+  background: var(--af-canvas);
+  color: var(--af-text);
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 60px -20px rgba(10, 20, 40, 0.45),
+    0 12px 24px -12px rgba(10, 20, 40, 0.35);
+  font-size: 13px;
+  transform: rotate(-1.2deg);
+}
+
+/* On a dark page the window's own shadow disappears - a faint edge keeps
+   it standing out. */
+@media (prefers-color-scheme: dark) {
+  .af-window { outline: 1px solid rgba(255, 255, 255, 0.09); }
+}
+
+.af-titlebar {
+  height: 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 18px;
+  padding-inline: 16px;
+  background: var(--af-sidebar);
+  border-bottom: 1px solid var(--af-hairline);
+}
+/* Windows-style minimise / maximise / close marks */
+.af-titlebar span { width: 10px; height: 10px; position: relative; opacity: 0.55; }
+.af-titlebar span:nth-child(1)::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--af-text); }
+.af-titlebar span:nth-child(2) { border: 1px solid var(--af-text); }
+.af-titlebar span:nth-child(3)::before,
+.af-titlebar span:nth-child(3)::after {
+  content: ""; position: absolute; left: 50%; top: -2px; height: 14px; border-left: 1px solid var(--af-text);
+}
+.af-titlebar span:nth-child(3)::before { transform: rotate(45deg); }
+.af-titlebar span:nth-child(3)::after { transform: rotate(-45deg); }
+
+.af-body { display: grid; grid-template-columns: 200px 1fr; height: 430px; }
+
+.af-list { background: var(--af-sidebar); border-right: 1px solid var(--af-hairline); padding: 12px 10px; }
+.af-search {
+  background: var(--af-raised);
+  border-radius: 999px;
+  padding: 7px 12px;
+  color: var(--af-muted);
+  margin-bottom: 10px;
+}
+.af-row { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; }
+.af-row.is-active { background: var(--af-raised); }
+.af-row-text { display: flex; flex-direction: column; min-width: 0; }
+.af-row-text b { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 13px; }
+.af-row-text small { color: var(--af-muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.af-row-text small.af-draft { color: #ff6b6b; }
+.af-row-text small.af-online { color: #3dd68c; }
+
+.af-avatar {
+  flex: none;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.af-chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.af-chat-head { flex: none; display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--af-hairline); }
+
+.af-messages {
+  list-style: none;
+  margin: 0;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  justify-content: flex-end;
+}
+
+.af-msg {
+  position: relative;
+  max-width: 72%;
+  padding: 8px 12px;
+  border-radius: 16px;
+  line-height: 1.35;
+}
+.af-msg.them { align-self: flex-start; background: var(--af-bubble); border-bottom-left-radius: 5px; }
+.af-msg.me {
+  align-self: flex-end;
+  background: linear-gradient(180deg, var(--accent-top), var(--accent));
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  transition: background 0.4s;
+}
+
+.af-photo {
+  display: block;
+  width: 170px;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  margin: 2px 0 6px;
+  background:
+    radial-gradient(circle at 66% 50%, #fff3c4 0 11%, transparent 11.5%),
+    linear-gradient(180deg, #f7b267 0%, #f4845f 54%, #3d5a80 55%, #293241 100%);
+}
+
+.af-reaction {
+  position: absolute;
+  right: -8px;
+  bottom: -12px;
+  background: var(--af-raised);
+  border: 2px solid var(--af-canvas);
+  border-radius: 999px;
+  padding: 1px 5px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.af-typing { align-self: flex-start; background: var(--af-bubble); border-radius: 16px; padding: 10px 12px; display: flex; gap: 4px; }
+.af-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--af-muted); animation: af-hop 1.2s infinite ease-in-out; }
+.af-typing i:nth-child(2) { animation-delay: 0.15s; }
+.af-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+.af-composer { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px 14px; }
+.af-plus {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--af-raised); display: grid; place-items: center;
+  font-size: 18px; color: var(--af-muted);
+}
+.af-field {
+  flex: 1;
+  background: var(--af-raised);
+  border-radius: 999px;
+  padding: 8px 6px 8px 14px;
+  color: var(--af-muted);
+}
+.af-send {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  transition: background 0.4s;
+}
+
+/* The scripted conversation: hidden steps until affinity.js reveals them. */
+.af-window.is-playing [data-step] { opacity: 0; transform: translateY(8px) scale(0.98); }
+.af-window.is-playing .af-reaction[data-step] { transform: scale(0.2); }
+.af-window [data-step] { transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.af-window.is-playing [data-step].is-shown { opacity: 1; transform: none; }
+.af-window .af-typing[data-step].is-gone { display: none; }
+
+.af-accents {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  font-size: 14px;
+  color: var(--af-soft);
+}
+.af-swatch {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--c);
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px transparent;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.af-swatch:hover { transform: scale(1.1); }
+.af-swatch.is-on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
+.af-replay {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+  padding: 4px;
+}
+
+@keyframes af-hop {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* --- features ---------------------------------------------------------------- */
+
+.af-h2 {
+  font-size: clamp(30px, 4.2vw, 44px);
+  letter-spacing: -0.03em;
+  margin: 0 0 clamp(28px, 4vw, 44px);
+}
+
+.af-group {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.32fr) 1fr;
+  gap: 8px clamp(24px, 4vw, 56px);
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+.af-group h3 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.af-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 68ch; }
+.af-group li { font-size: 17px; line-height: 1.55; color: var(--af-soft); }
+.af-group li b { color: var(--af-ink); font-weight: 600; }
+
+/* --- request -------------------------------------------------------------------- */
+
+.af-request-sub { font-size: 18px; line-height: 1.55; max-width: 58ch; margin: -18px 0 28px; color: var(--af-soft); }
+/* Lines up with the heading above it (the site's .form-card centres). */
+.af-form { margin-inline: 0; }
+/* The site keeps form cards white to match Google Forms; with no form in
+   it yet, the card follows the page's own light/dark colours instead. */
+.af-form.is-empty { background: var(--card); border: 1px solid var(--line); }
+.af-closed { margin: 0; padding: 28px; font-size: 17px; line-height: 1.55; color: var(--text); }
+.af-form iframe { width: 100%; min-height: 980px; border: 0; display: block; }
+
+/* --- smaller screens ------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .af-hero-grid { grid-template-columns: 1fr; }
+  .af-window { transform: none; }
+}
+
+@media (max-width: 560px) {
+  .af-body { grid-template-columns: 1fr; height: 400px; }
+  .af-photo { width: 160px; }
+  .af-list { display: none; }
+  .af-group { grid-template-columns: 1fr; }
+  .af-accents { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-window, .af-window [data-step], .af-swatch, .af-button { transition: none; }
+  .af-typing i { animation: none; opacity: 0.8; }
+}
+.af-closed a { color: var(--link); }

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Affinity - a chat app for Windows, by Testser</title>
+  <meta name="description" content="Affinity is a desktop chat app for Windows: private chats and groups, photos and files, reactions, polls and themes. Ask Testser for an invite.">
+  <link rel="icon" type="image/jpeg" href="../home_things/home/icons/website1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../v3home.css?v=20261205">
+  <link rel="stylesheet" href="affinity.css?v=20261206">
+  <script src="../swarm.js?v=20261205" data-auto data-ask></script>
+</head>
+<body class="affinity-page">
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="nav-brand" href="../index.html">Testser</a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../version_history.html">History</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="af-hero">
+      <div class="wrap af-hero-grid">
+        <div class="af-hero-text">
+          <h1>Affinity</h1>
+          <p class="af-lede">A chat app for Windows that I built for my friends. Private chats and groups, photos and files, and enough little touches that it feels like yours.</p>
+          <a class="af-button" href="#request">Ask for an invite</a>
+          <p class="af-note">Free. Windows 10 and 11. Invite only, for now.</p>
+        </div>
+
+        <figure class="af-demo" data-swarm="media" aria-label="A preview of the Affinity chat window">
+          <div class="af-window" id="demoWindow" style="--accent:#0A84FF; --accent-top:#3D9DFF">
+            <div class="af-titlebar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="af-body">
+              <aside class="af-list" aria-hidden="true">
+                <div class="af-search">Search</div>
+                <div class="af-row is-active">
+                  <span class="af-avatar" style="background:#e5484d">MC</span>
+                  <span class="af-row-text"><b>Maya Chen</b><small>Online</small></span>
+                </div>
+                <div class="af-row">
+                  <span class="af-avatar" style="background:#30a46c">CL</span>
+                  <span class="af-row-text"><b>Climbers</b><small>Sam: see you at 6</small></span>
+                </div>
+                <div class="af-row">
+                  <span class="af-avatar" style="background:#8e4ec6">JO</span>
+                  <span class="af-row-text"><b>Jo</b><small class="af-draft">Draft: what time</small></span>
+                </div>
+              </aside>
+              <div class="af-chat">
+                <div class="af-chat-head" aria-hidden="true">
+                  <span class="af-avatar" style="background:#e5484d">MC</span>
+                  <span class="af-row-text"><b>Maya Chen</b><small class="af-online">Online</small></span>
+                </div>
+                <ol class="af-messages" id="demoMessages" aria-live="off">
+                  <li class="af-msg them" data-step="1">did you get pics from saturday?</li>
+                  <li class="af-msg me" data-step="2">
+                    <span class="af-photo" role="img" aria-label="A sunset photo"></span>
+                    the view from the top
+                  </li>
+                  <li class="af-msg them" data-step="3">omg that sunset<span class="af-reaction" data-step="4">❤️</span></li>
+                  <li class="af-typing" data-step="5" aria-label="Maya is typing"><i></i><i></i><i></i></li>
+                </ol>
+                <div class="af-composer" aria-hidden="true">
+                  <span class="af-plus">+</span>
+                  <span class="af-field">Message</span>
+                  <span class="af-send">Send</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="af-accents">
+            <span id="accentLabel">Pick your colour:</span>
+            <button type="button" class="af-swatch is-on" style="--c:#0A84FF" data-accent="#0A84FF" aria-label="Blue" aria-pressed="true"></button>
+            <button type="button" class="af-swatch" style="--c:#6264A7" data-accent="#6264A7" aria-label="Purple" aria-pressed="false"></button>
+            <button type="button" class="af-swatch" style="--c:#00A884" data-accent="#00A884" aria-label="Green" aria-pressed="false"></button>
+            <button type="button" class="af-replay" id="replay">Play again</button>
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="section af-features" aria-labelledby="featuresTitle">
+      <div class="wrap">
+        <h2 class="af-h2" id="featuresTitle">What you can do</h2>
+
+        <div class="af-group">
+          <h3>Talk</h3>
+          <ul>
+            <li><b>Chats and groups.</b> Messages arrive the moment they're sent, with read ticks and typing dots.</li>
+            <li><b>Reply, edit and unsend.</b> Quote a message, fix a typo, or delete it for everyone.</li>
+            <li><b>React fast.</b> Hover a message for six quick reactions, double-click to send a heart, or pick any emoji.</li>
+            <li><b>Polls and plans.</b> Start a poll, schedule a message for later, roll a die or flip a coin.</li>
+            <li><b>Keep what matters.</b> Pin a message to the top of a chat, star messages to find them later, and forward them on.</li>
+            <li><b>Find anything.</b> Search every chat, narrowed to one person or a time like this week.</li>
+            <li><b>Never lose a thought.</b> Half-written messages are saved as drafts and show in your chat list.</li>
+          </ul>
+        </div>
+
+        <div class="af-group">
+          <h3>Share</h3>
+          <ul>
+            <li><b>Photos and files.</b> Send pictures, documents and more, up to 25 MB each. Photos are resized so they arrive quickly.</li>
+            <li><b>Full-size viewer.</b> Click a photo to see it large, then open it or save a copy wherever you like.</li>
+            <li><b>Kept on your PC.</b> Everything you receive is saved on your computer, and you can clear it from Settings whenever you want the space back.</li>
+            <li><b>Link previews.</b> Paste a link and the chat shows its title and picture.</li>
+          </ul>
+        </div>
+
+        <div class="af-group">
+          <h3>Groups</h3>
+          <ul>
+            <li><b>Owners and admins.</b> Whoever makes a group owns it, and can make other members admins to help run it.</li>
+            <li><b>Announcement groups.</b> Switch on "Only admins can send messages" so everyone else reads and reacts.</li>
+            <li><b>Mentions.</b> An @mention gets its own notification, so you never miss being called.</li>
+          </ul>
+        </div>
+
+        <div class="af-group">
+          <h3>People</h3>
+          <ul>
+            <li><b>Profiles.</b> Click someone's name or picture to see their bio, status and links.</li>
+            <li><b>Statuses that clear themselves.</b> Set "at the gym" to disappear after an hour, or at the end of the day.</li>
+            <li><b>Nicknames.</b> Give anyone a name that only you see, everywhere they appear.</li>
+            <li><b>Friends, your way.</b> Send requests, mute a chat for a while, or block someone.</li>
+          </ul>
+        </div>
+
+        <div class="af-group">
+          <h3>Make it yours</h3>
+          <ul>
+            <li><b>Light and dark.</b> Or follow Windows. Pick blue, purple, green or any colour you like for your messages.</li>
+            <li><b>Notifications.</b> Reply straight from the popup, choose its colour and title, or hide previews for privacy.</li>
+            <li><b>Keyboard shortcuts.</b> Ctrl+K to search, Up to edit your last message, Alt+Up and Down to switch chats.</li>
+            <li><b>Chat commands.</b> Type / for extras like /me, /shrug and /roll.</li>
+          </ul>
+        </div>
+
+        <div class="af-group">
+          <h3>Privacy</h3>
+          <ul>
+            <li><b>Encrypted on your computer.</b> Messages, photos and files are locked before they leave your PC, so they can't be read on the way or where they're stored.</li>
+            <li><b>Your history follows you.</b> Sign in on another computer and your old messages come with you. If you ever lose access, I can help you get your history back.</li>
+            <li><b>Stays up to date.</b> Affinity tells you when a new version is ready and installs it for you, with a short note on what changed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt af-request" id="request" aria-labelledby="requestTitle">
+      <div class="wrap">
+        <h2 class="af-h2" id="requestTitle">Ask for an invite</h2>
+        <p class="af-request-sub">Affinity isn't on a public download page. Tell me a bit about yourself and I'll get back to you with how to install it.</p>
+        <div class="form-card af-form is-empty" id="requestForm">
+          <!-- Filled in by affinity.js once the Google Form link is set. -->
+          <p class="af-closed" id="requestClosed">Invite requests open soon. In the meantime, you can reach me through the <a href="../contact.html">contact page</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Copyright &copy; <span id="year">2026</span> testserhere.github.io</span>
+      <a href="../version_history.html">Version 3</a>
+    </div>
+  </footer>
+
+  <script src="affinity.js?v=20261206"></script>
+
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+</body>
+</html>
