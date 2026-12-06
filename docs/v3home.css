@@ -214,6 +214,12 @@ button { cursor: pointer; }
 .bento-solo .bento-main { grid-column: 1 / -1; }
 .bento-wide { grid-column: span 2; }
 
+/* Installed apps sit apart from the web projects above them. */
+.bento-apart { margin-top: clamp(56px, 8vw, 88px); padding-top: 28px; border-top: 1px solid var(--line); }
+.bento-apart-title { margin: 0; font-size: clamp(24px, 3vw, 30px); font-weight: 700; letter-spacing: -0.02em; }
+.bento-apart-sub { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: var(--muted); }
+.bento-apps { margin-top: 24px; }
+
 /* App tiles */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 
