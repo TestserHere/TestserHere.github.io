@@ -7,7 +7,7 @@
   // Paste your Google Form's link here (Send > link icon in Google Forms,
   // or the address bar while viewing the form). Leave it empty and the page
   // says requests open soon instead.
-  var REQUEST_FORM_URL = "";
+  var REQUEST_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdQkkUs9G8VmiuKb_hydtPkzKXBzgTRKcKmQJp05DlPx1PjXw/viewform?usp=header";
 
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var demo = document.getElementById("demoWindow");
