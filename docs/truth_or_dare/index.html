@@ -14,8 +14,8 @@
   gtag('config', 'G-9GT4E8Z0EL');
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
-  <link rel="stylesheet" href="../v3tools.css?v=20261205">
-  <link rel="stylesheet" href="../v3games.css?v=20261205">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
   <link rel="stylesheet" href="tod.css">
 </head>
 <body>
@@ -25,21 +25,6 @@
       <h1>Truth or Dare</h1>
     </header>
 
-    <details class="group tod-setup" id="setup" open>
-      <summary class="row-label">Set up</summary>
-      <span class="row-label" id="sets-label">Card sets (pick one or more)</span>
-      <div class="tod-sets" id="sets" role="group" aria-labelledby="sets-label"></div>
-      <label class="row-label" for="players">Players (one per line, optional)</label>
-      <textarea class="field tod-text" id="players" rows="4" placeholder="Alex&#10;Sam&#10;Jordan"></textarea>
-      <details class="tod-own">
-        <summary>Add your own truths and dares</summary>
-        <label class="row-label" for="own-truths">Your truths (one per line)</label>
-        <textarea class="field tod-text" id="own-truths" rows="3"></textarea>
-        <label class="row-label" for="own-dares">Your dares (one per line)</label>
-        <textarea class="field tod-text" id="own-dares" rows="3"></textarea>
-      </details>
-      <p class="note" id="deck-note"></p>
-    </details>
 
     <section class="tod-stage">
       <p class="tod-turn" id="turn" aria-live="polite"></p>
@@ -68,11 +53,26 @@
       </div>
       <ol class="tod-scores-list" id="scores"></ol>
     </div>
+    <details class="group tod-setup" id="setup">
+      <summary class="row-label">Card sets and players</summary>
+      <span class="row-label" id="sets-label">Card sets (pick one or more)</span>
+      <div class="tod-sets" id="sets" role="group" aria-labelledby="sets-label"></div>
+      <label class="row-label" for="players">Players (one per line, optional)</label>
+      <textarea class="field tod-text" id="players" rows="4" placeholder="Alex&#10;Sam&#10;Jordan"></textarea>
+      <details class="tod-own">
+        <summary>Add your own truths and dares</summary>
+        <label class="row-label" for="own-truths">Your truths (one per line)</label>
+        <textarea class="field tod-text" id="own-truths" rows="3"></textarea>
+        <label class="row-label" for="own-dares">Your dares (one per line)</label>
+        <textarea class="field tod-text" id="own-dares" rows="3"></textarea>
+      </details>
+      <p class="note" id="deck-note"></p>
+    </details>
   </main>
 
-  <script src="../v3tools.js?v=20261205"></script>
-  <script src="../v3keys.js?v=20261205"></script>
-  <script src="../v3play.js?v=20261205"></script>
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="../v3play.js?v=20261209"></script>
   <script src="cards.js"></script>
   <script src="tod.js"></script>
 </body>

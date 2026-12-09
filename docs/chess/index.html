@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Chess</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
+  <link rel="stylesheet" href="chess.css">
+</head>
+<body>
+  <main class="app app-wide ch-app">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>Chess</h1>
+    </header>
+
+
+    <div class="ch-layout">
+      <div class="ch-board-col">
+        <div class="ch-player ch-top" id="top-bar">
+          <span class="ch-who" id="top-name"></span>
+          <span class="ch-taken" id="top-taken"></span>
+        </div>
+        <div class="ch-board-wrap">
+          <div class="ch-board" id="board" role="grid" aria-label="Chess board"></div>
+          <div class="ch-promo" id="promo" hidden>
+            <div class="ch-promo-card" role="dialog" aria-label="Choose a piece">
+              <p>Promote to</p>
+              <div class="ch-promo-row" id="promo-row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ch-player ch-bottom" id="bottom-bar">
+          <span class="ch-who" id="bottom-name"></span>
+          <span class="ch-taken" id="bottom-taken"></span>
+        </div>
+      </div>
+
+      <div class="ch-side">
+        <p class="ch-status" id="status" role="status" aria-live="polite"></p>
+        <div class="result-banner" id="result" hidden>
+          <h2 id="result-title"></h2>
+          <p id="result-text"></p>
+          <button type="button" class="primary" id="again">New game</button>
+        </div>
+        <div class="ch-tools">
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="hint">Hint</button>
+          <button type="button" id="flip">Flip board</button>
+          <button type="button" id="resign">Resign</button>
+        </div>
+        <div class="ch-setup">
+          <div class="segmented" id="mode" role="group" aria-label="Opponent">
+            <button type="button" data-value="cpu">vs Computer</button>
+            <button type="button" data-value="two">2 players</button>
+          </div>
+          <div class="ch-cpu-options" id="cpu-options">
+            <div class="segmented" id="level" role="group" aria-label="Computer level">
+              <button type="button" data-value="easy">Easy</button>
+              <button type="button" data-value="medium">Medium</button>
+              <button type="button" data-value="hard">Hard</button>
+            </div>
+            <div class="segmented" id="side" role="group" aria-label="Play as">
+              <button type="button" data-value="w">Play white</button>
+              <button type="button" data-value="b">Play black</button>
+            </div>
+          </div>
+        </div>
+        <div class="group ch-moves-group">
+          <div class="section-head">
+            <span class="row-label">Moves</span>
+            <button type="button" class="text-button" id="new-game">New game</button>
+          </div>
+          <ol class="ch-moves" id="moves"></ol>
+          <p class="note" id="moves-empty">White moves first.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="../v3play.js?v=20261209"></script>
+  <script src="engine.js"></script>
+  <script src="chess.js"></script>
+</body>
+</html>

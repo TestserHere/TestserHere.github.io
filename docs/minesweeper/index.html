@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Minesweeper</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚩</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
+  <link rel="stylesheet" href="mines.css">
+</head>
+<body>
+  <main class="app app-wide ms-app">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>Minesweeper</h1>
+    </header>
+
+    <div class="ms-game" id="game">
+      <div class="ms-bar">
+        <label class="ms-level">
+          <span class="sr-only">Difficulty</span>
+          <select id="level">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <div class="ms-counters">
+          <span class="ms-counter" title="Flags left"><i class="ms-icon-flag" aria-hidden="true"></i><b id="flags">10</b><span class="sr-only"> flags left</span></span>
+          <span class="ms-counter" title="Time"><i class="ms-icon-clock" aria-hidden="true"></i><b id="time" role="timer">000</b><span class="sr-only"> seconds</span></span>
+        </div>
+        <div class="ms-bar-tools">
+          <button type="button" class="ms-tool" id="tool" aria-pressed="false" title="Switch between digging and flagging (F)">
+            <i class="ms-icon-shovel" aria-hidden="true"></i><span id="tool-label">Dig</span>
+          </button>
+          <button type="button" class="ms-tool ms-sound" id="sound" aria-pressed="true" aria-label="Sound on" title="Sound"><i class="ms-icon-sound" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div class="ms-field-wrap" id="field-wrap">
+        <div class="ms-field" id="field" role="grid" aria-label="Minefield"></div>
+        <canvas class="ms-fx" id="fx" aria-hidden="true"></canvas>
+        <div class="ms-end" id="end" hidden>
+          <div class="ms-end-card" role="dialog" aria-labelledby="end-title">
+            <h2 id="end-title"></h2>
+            <div class="ms-end-stats">
+              <div><span class="ms-end-label">Time</span><strong id="end-time">–</strong></div>
+              <div><span class="ms-end-label">Best</span><strong id="end-best">–</strong></div>
+            </div>
+            <button type="button" class="ms-again" id="again">Play again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="note ms-tip"><span class="ms-mouse">Click to dig. Right-click to place a flag.</span> <span class="ms-touch">Tap to dig, or switch to Flag. Press and hold to flag too.</span> Click a number whose mines are all flagged to dig around it.</p>
+
+    <div class="stats">
+      <div class="stat"><strong id="stat-won">0</strong><span>Won</span></div>
+      <div class="stat"><strong id="stat-played">0</strong><span>Played</span></div>
+      <div class="stat"><strong id="stat-streak">0</strong><span>Win streak</span></div>
+    </div>
+  </main>
+
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="../v3play.js?v=20261209"></script>
+  <script src="mines.js"></script>
+</body>
+</html>

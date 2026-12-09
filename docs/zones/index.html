@@ -14,22 +14,17 @@
   gtag('config', 'G-9GT4E8Z0EL');
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟦</text></svg>">
-  <link rel="stylesheet" href="../v3tools.css?v=20261205">
-  <link rel="stylesheet" href="../v3games.css?v=20261205">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
 </head>
 <body>
-  <main class="app">
+  <main class="app app-game">
     <header class="app-head">
       <a class="back-home" href="../index.html">&lsaquo; Home</a>
       <h1>Zones</h1>
     </header>
 
     <div class="panel">
-      <div class="segmented" id="level" role="group" aria-label="Difficulty">
-        <button type="button" data-level="easy">Easy 6×6</button>
-        <button type="button" data-level="medium">Medium 8×8</button>
-        <button type="button" data-level="hard">Hard 10×10</button>
-      </div>
 
       <div class="game-bar">
         <span class="game-time" id="time" role="timer">0:00</span>
@@ -52,6 +47,11 @@
         <button type="button" id="hint">Hint</button>
         <button type="button" id="auto" aria-pressed="true">Auto-dots</button>
       </div>
+      <div class="segmented play-settings-row" id="level" role="group" aria-label="Difficulty">
+        <button type="button" data-level="easy">Easy 6×6</button>
+        <button type="button" data-level="medium">Medium 8×8</button>
+        <button type="button" data-level="hard">Hard 10×10</button>
+      </div>
 
       <div class="group">
         <span class="row-label">How to play</span>
@@ -65,9 +65,9 @@
     </div>
   </main>
 
-  <script src="../v3tools.js?v=20261205"></script>
+  <script src="../v3tools.js?v=20261209"></script>
 
-  <script src="../v3keys.js?v=20261205"></script>
+  <script src="../v3keys.js?v=20261209"></script>
   <script src="engine.js"></script>
   <script src="game.js"></script>
   <script>window.V3Keys.howTo({"id": "zones", "title": "Zones", "steps": ["Place exactly one marker in every row, every column and every coloured zone.", "Markers can’t touch each other, not even diagonally.", "Tap a square once for × (no marker here), twice for a marker, three times to clear it.", "Every puzzle can be solved by logic, without guessing. Use Hint if you get stuck."], "tip": "Auto-dots marks squares that can’t hold a marker, which saves taps."});</script>

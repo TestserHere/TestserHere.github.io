@@ -14,7 +14,8 @@
   gtag('config', 'G-9GT4E8Z0EL');
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
-  <link rel="stylesheet" href="../v3tools.css?v=20261205">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
   <link rel="stylesheet" href="score.css">
 </head>
 <body>
@@ -50,7 +51,14 @@
       </div>
     </section>
 
-    <section class="group">
+
+    <div class="button-row">
+      <button type="button" class="secondary" id="undo" disabled>Undo</button>
+      <button type="button" class="secondary" id="reset">Reset scores</button>
+      <button type="button" class="secondary" id="clear">Remove all</button>
+    </div>
+
+    <section class="group play-settings">
       <div class="row"><span class="row-label">Points per tap</span></div>
       <div class="segmented" id="step" role="group" aria-label="Points per tap">
         <button type="button" data-value="1">1</button>
@@ -69,13 +77,6 @@
       </label>
       <p class="note">With a score to play to, the first to reach it wins.</p>
     </section>
-
-    <div class="button-row">
-      <button type="button" class="secondary" id="undo" disabled>Undo</button>
-      <button type="button" class="secondary" id="reset">Reset scores</button>
-      <button type="button" class="secondary" id="clear">Remove all</button>
-    </div>
-
     <section class="group" id="history-group" hidden>
       <span class="row-label">Latest changes</span>
       <ol class="sk-history" id="history"></ol>
@@ -90,10 +91,10 @@
 
   <div class="sk-win" id="win" hidden role="alert"></div>
 
-  <script src="../v3tools.js?v=20261205"></script>
-  <script src="../v3keys.js?v=20261205"></script>
-  <script src="../v3play.js?v=20261205"></script>
-  <script src="../v3stage.js?v=20261205"></script>
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="../v3play.js?v=20261209"></script>
+  <script src="../v3stage.js?v=20261209"></script>
   <script src="score.js"></script>
 </body>
 </html>

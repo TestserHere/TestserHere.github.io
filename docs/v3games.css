@@ -98,3 +98,12 @@
 @keyframes hint { 50% { filter: brightness(0.72); } }
 
 .is-locked { pointer-events: none; }
+
+/* Game pages put the game first. They are wider on big screens, boards grow to fit the window,
+   and settings sit underneath the game in a quieter box. */
+.app-game { max-width: 760px; }
+.board-frame { width: min(100%, calc(100dvh - 250px), 680px); min-width: min(100%, 320px); }
+.play-settings { order: 0; margin-top: 4px; }
+.play-settings::before { content: 'Game settings'; display: block; margin-bottom: 2px; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.play-settings-row { margin-top: 4px; }
+details.play-settings::before, .group.play-settings.tod-setup::before { content: none; }

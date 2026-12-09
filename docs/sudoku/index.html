@@ -14,22 +14,17 @@
   gtag('config', 'G-9GT4E8Z0EL');
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
-  <link rel="stylesheet" href="../v3tools.css?v=20261205">
-  <link rel="stylesheet" href="../v3games.css?v=20261205">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
 </head>
 <body>
-  <main class="app">
+  <main class="app app-game">
     <header class="app-head">
       <a class="back-home" href="../index.html">&lsaquo; Home</a>
       <h1>Sudoku</h1>
     </header>
 
     <div class="panel">
-      <div class="segmented" id="level" role="group" aria-label="Difficulty">
-        <button type="button" data-level="easy">Easy</button>
-        <button type="button" data-level="medium">Medium</button>
-        <button type="button" data-level="hard">Hard</button>
-      </div>
 
       <div class="game-bar">
         <span class="game-time" id="time" role="timer">0:00</span>
@@ -54,12 +49,17 @@
         <button type="button" id="notes" aria-pressed="false">Notes</button>
         <button type="button" id="hint">Hint</button>
       </div>
+      <div class="segmented play-settings-row" id="level" role="group" aria-label="Difficulty">
+        <button type="button" data-level="easy">Easy</button>
+        <button type="button" data-level="medium">Medium</button>
+        <button type="button" data-level="hard">Hard</button>
+      </div>
     </div>
   </main>
 
-  <script src="../v3tools.js?v=20261205"></script>
+  <script src="../v3tools.js?v=20261209"></script>
 
-  <script src="../v3keys.js?v=20261205"></script>
+  <script src="../v3keys.js?v=20261209"></script>
   <script src="engine.js"></script>
   <script src="game.js"></script>
   <script>window.V3Keys.howTo({"id": "sudoku", "title": "Sudoku", "steps": ["Fill the grid so every row, every column and every 3 × 3 box has the numbers 1 to 9, once each.", "Tap a square, then tap a number to put it there.", "Turn on Notes to pencil in small numbers you think might fit.", "Use Undo, Erase or Hint when you need them. Every puzzle has exactly one answer."], "tip": "Start with the rows, columns and boxes that are nearly full."});</script>

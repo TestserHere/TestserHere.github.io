@@ -14,8 +14,8 @@
   gtag('config', 'G-9GT4E8Z0EL');
   </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
-  <link rel="stylesheet" href="../v3tools.css?v=20261205">
-  <link rel="stylesheet" href="../v3games.css?v=20261205">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
   <link rel="stylesheet" href="code.css">
 </head>
 <body>
@@ -25,19 +25,6 @@
       <h1>Code Breaker</h1>
     </header>
 
-    <div class="group">
-      <div class="segmented" id="mode" role="group" aria-label="Mode">
-        <button type="button" data-value="marked">Colour by colour</button>
-        <button type="button" data-value="dots">Totals only</button>
-      </div>
-      <p class="note" id="mode-note"></p>
-      <div class="segmented" id="level" role="group" aria-label="Level">
-        <button type="button" data-value="easy">Easy</button>
-        <button type="button" data-value="normal">Normal</button>
-        <button type="button" data-value="hard">Hard</button>
-      </div>
-      <p class="note" id="level-note"></p>
-    </div>
 
     <section class="panel" id="play">
       <div class="game-bar">
@@ -62,11 +49,24 @@
         <button type="button" class="primary" id="again">New code</button>
       </div>
     </div>
+    <div class="play-settings group">
+      <div class="segmented" id="mode" role="group" aria-label="Mode">
+        <button type="button" data-value="marked">Colour by colour</button>
+        <button type="button" data-value="dots">Totals only</button>
+      </div>
+      <p class="note" id="mode-note"></p>
+      <div class="segmented" id="level" role="group" aria-label="Level">
+        <button type="button" data-value="easy">Easy</button>
+        <button type="button" data-value="normal">Normal</button>
+        <button type="button" data-value="hard">Hard</button>
+      </div>
+      <p class="note" id="level-note"></p>
+    </div>
   </main>
 
-  <script src="../v3tools.js?v=20261205"></script>
-  <script src="../v3keys.js?v=20261205"></script>
-  <script src="../v3play.js?v=20261205"></script>
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="../v3play.js?v=20261209"></script>
   <script src="code.js"></script>
 </body>
 </html>

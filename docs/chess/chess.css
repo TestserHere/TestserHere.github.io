@@ -1,0 +1,75 @@
+/* Chess */
+
+.ch-app { max-width: 1240px; }
+.ch-setup { display: flex; flex-direction: column; gap: 8px; }
+.ch-cpu-options { display: flex; flex-direction: column; gap: 8px; }
+.ch-cpu-options[hidden] { display: none; }
+
+.ch-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (min-width: 860px) { .ch-layout { grid-template-columns: minmax(0, 1fr) 320px; } }
+
+.ch-board-col { --size: min(100%, calc(100dvh - 190px), 760px); min-width: min(100%, 300px); display: flex; flex-direction: column; gap: 6px; width: var(--size); margin-inline: auto; }
+@media (min-width: 860px) { .ch-board-col { --size: min(100%, calc(100dvh - 200px), 860px); } }
+.ch-player { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; font-weight: 600; }
+.ch-who { display: inline-flex; align-items: center; gap: 8px; }
+.ch-who::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px var(--line); }
+.ch-player.is-turn .ch-who::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.ch-taken { display: inline-flex; align-items: center; gap: 1px; font-size: 20px; line-height: 1; color: var(--muted); }
+.ch-taken .ch-up { margin-left: 6px; font-size: 14px; font-weight: 700; color: var(--text); }
+
+.ch-board-wrap { position: relative; }
+.ch-board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); aspect-ratio: 1; overflow: hidden; border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22); touch-action: none; user-select: none; -webkit-user-select: none; }
+.ch-sq { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #e8d5b5; cursor: pointer;
+  container-type: size; -webkit-tap-highlight-color: transparent; }
+.ch-sq.is-dark { background: #b07f5a; }
+.ch-sq.is-last { background: #e3cf6e; }
+.ch-sq.is-dark.is-last { background: #c2a646; }
+.ch-sq.is-picked { background: #8fc0e6; }
+.ch-sq.is-dark.is-picked { background: #6a9cc4; }
+.ch-sq.is-check { background: radial-gradient(circle, #ff4d4d 0 30%, rgba(255, 77, 77, 0.55) 55%, transparent 75%), #e8d5b5; }
+.ch-sq.is-dark.is-check { background: radial-gradient(circle, #ff4d4d 0 30%, rgba(255, 77, 77, 0.55) 55%, transparent 75%), #b07f5a; }
+.ch-sq:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; z-index: 2; }
+.ch-sq.is-target::after { content: ''; position: absolute; width: 30%; height: 30%; border-radius: 50%; background: rgba(20, 30, 40, 0.28); pointer-events: none; }
+.ch-sq.is-target.has-piece::after { width: 92%; height: 92%; background: none; box-shadow: inset 0 0 0 6cqmin rgba(20, 30, 40, 0.28); }
+.ch-sq.is-hint { box-shadow: inset 0 0 0 5cqmin #34c759; }
+.ch-coord { position: absolute; font-size: 19cqmin; font-weight: 700; line-height: 1; pointer-events: none; color: #b07f5a; }
+.ch-sq.is-dark .ch-coord { color: #e8d5b5; }
+.ch-coord.is-file { right: 5%; bottom: 4%; }
+.ch-coord.is-rank { left: 5%; top: 4%; }
+
+/* Pieces are font symbols, drawn solid and coloured, so they look the same on every device. */
+.ch-piece { position: relative; z-index: 1; font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', serif; font-size: 82cqmin; line-height: 1;
+  font-variant-emoji: text; pointer-events: none; transform: translateY(-2%); }
+.ch-piece.is-w { color: #fff; -webkit-text-stroke: 1.6cqmin #2b2b2b; paint-order: stroke fill; text-shadow: 0 1.5cqmin 2cqmin rgba(0, 0, 0, 0.35); }
+.ch-piece.is-b { color: #262626; -webkit-text-stroke: 1cqmin #000; text-shadow: 0 1.5cqmin 2cqmin rgba(0, 0, 0, 0.3); }
+.ch-sq.is-dragging .ch-piece { opacity: 0.3; }
+.ch-ghost { position: fixed; z-index: 30; display: grid; place-items: center; pointer-events: none; container-type: size; transform: translate(-50%, -50%) scale(1.15); }
+.ch-ghost .ch-piece { transform: none; }
+
+.ch-promo { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; border-radius: 10px; background: rgba(0, 0, 0, 0.45); }
+.ch-promo[hidden] { display: none; }
+.ch-promo-card { padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); text-align: center; }
+.ch-promo-card p { margin: 0 0 8px; font-weight: 600; }
+.ch-promo-row { display: flex; gap: 8px; }
+.ch-promo-row button { width: clamp(52px, 13vw, 72px); height: clamp(52px, 13vw, 72px); padding: 0; border: 0; border-radius: 12px; background: #e8d5b5; container-type: size; }
+.ch-promo-row button:nth-child(even) { background: #b07f5a; }
+
+.ch-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ch-status { margin: 0; min-height: 1.4em; font-size: 18px; font-weight: 600; text-align: center; }
+.ch-status.is-thinking::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: ch-dots 1.2s steps(4) infinite; }
+@keyframes ch-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+.ch-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ch-tools button { padding: 11px 2px; border: 0; border-radius: 12px; background: var(--fill); font-size: 15px; font-weight: 600; }
+.ch-tools button:disabled { opacity: 0.4; cursor: default; }
+@media (min-width: 860px) { .ch-tools { grid-template-columns: 1fr 1fr; } }
+
+.ch-moves { display: grid; grid-template-columns: auto 1fr 1fr; gap: 2px 10px; max-height: 260px; margin: 0; padding: 0; overflow-y: auto; list-style: none;
+  font-variant-numeric: tabular-nums; font-size: 15px; }
+.ch-moves li { display: contents; }
+.ch-moves .n { color: var(--muted); text-align: right; }
+.ch-moves .m { padding: 2px 6px; border-radius: 6px; font-weight: 600; }
+.ch-moves .m.is-latest { background: var(--fill); }
+@media (min-width: 860px) { .ch-moves { max-height: calc(100dvh - 640px); min-height: 100px; } }
+
+@media (prefers-reduced-motion: reduce) { .ch-status.is-thinking::after { animation: none; content: '...'; } }
