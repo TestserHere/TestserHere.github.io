@@ -151,6 +151,11 @@ button { cursor: pointer; }
 .link-more i { font-size: 12px; margin-left: 2px; }
 .link-more:hover { text-decoration: underline; }
 .link-on-dark { color: #2997ff; }
+.link-button { padding: 0; border: 0; background: none; font: inherit; font-size: 17px; cursor: pointer; }
+.link-button:hover { text-decoration: underline; }
+.pill-soft { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; background: var(--bg-alt); color: var(--link); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.pill-soft:hover { background: var(--line); }
+.section-alt .pill-soft { background: var(--card); }
 
 /* Sections */
 .section { padding-block: clamp(56px, 9vw, 96px); }
@@ -319,7 +324,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blu
 
 .sheet-bar {
   display: grid;
-  grid-template-columns: 64px 1fr 64px;
+  grid-template-columns: 84px 1fr 84px;
   align-items: center;
   flex: none;
   height: 48px;
@@ -335,6 +340,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blu
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.sheet-left { display: flex; align-items: center; gap: 4px; }
 .sheet-side { padding: 6px; border: 0; background: none; color: var(--link); font-size: 15px; }
 .sheet-done { justify-self: end; font-weight: 600; }
 .sheet-frame { flex: 1; min-height: 0; }

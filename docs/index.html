@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="v3home.css?v=20261206">
+  <link rel="stylesheet" href="v3home.css?v=20261212">
   <script src="swarm.js?v=20261209" data-auto data-ask></script>
   
 </head>
@@ -44,6 +44,7 @@
         <p class="hero-sub">This is testserhere.github.io, where I will have updates and cool projects presented to you.</p>
         <div class="hero-cta">
           <a class="pill pill-primary" href="#projects">Explore projects</a>
+          <button type="button" class="link-more link-on-dark link-button" data-random>Random page <i class="fa-solid fa-shuffle"></i></button>
           <a class="link-more link-on-dark" href="#about">Find out more <i class="fa-solid fa-chevron-right"></i></a>
         </div>
         <p class="hero-status">
@@ -56,7 +57,10 @@
 
     <section class="section" id="projects" aria-labelledby="notable-title">
       <div class="wrap">
-        <h2 class="section-title" id="notable-title">Projects.</h2>
+        <div class="section-head">
+          <h2 class="section-title" id="notable-title">Projects.</h2>
+          <button type="button" class="pill pill-soft" data-random><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Random</button>
+        </div>
         <div class="bento" data-swarm-nocopy>
           <a class="bento-tile bento-main" style="--c:#ef4444" href="dont_say_it_out/index.html" data-open="dont_say_it_out/index.html" data-label="Don't Say It Out">
             <span class="bento-tag">New game</span>
@@ -237,6 +241,16 @@
             <strong>Day in History</strong>
             <i class="fa-solid fa-calendar-day bento-art" aria-hidden="true"></i>
           </a>
+          <a class="bento-tile" style="--c:#0f766e" href="typing_race/index.html" data-open="typing_race/index.html" data-label="Typing Race">
+            <span class="bento-tag">New typing game</span>
+            <strong>Typing Race</strong>
+            <i class="fa-solid fa-keyboard bento-art" aria-hidden="true"></i>
+          </a>
+          <a class="bento-tile" style="--c:#ea580c" href="recipe_finder/index.html" data-open="recipe_finder/index.html" data-label="Recipe Finder">
+            <span class="bento-tag">New: cooking</span>
+            <strong>Recipe Finder</strong>
+            <i class="fa-solid fa-utensils bento-art" aria-hidden="true"></i>
+          </a>
           <a hidden class="bento-tile" style="--c:#16a34a" href="RouteViewer/index.html" data-open="RouteViewer/index.html" data-label="Route Viewer">
             <span class="bento-tag">Maps</span>
             <strong>Route Viewer</strong>
@@ -378,7 +392,10 @@
   <!-- Project sheet -->
   <dialog class="sheet" id="sheet" aria-labelledby="sheet-title" data-swarm-skip>
     <header class="sheet-bar">
-      <a class="sheet-side" id="sheet-newtab" target="_blank" rel="noopener" aria-label="Open in new tab"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <span class="sheet-left">
+        <a class="sheet-side" id="sheet-newtab" target="_blank" rel="noopener" aria-label="Open in new tab"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <button type="button" class="sheet-side" id="sheet-random" aria-label="Another random page" title="Another random page" hidden><i class="fa-solid fa-shuffle"></i></button>
+      </span>
       <h2 id="sheet-title"></h2>
       <button type="button" class="sheet-side sheet-done" id="sheet-done" autofocus>Done</button>
     </header>
@@ -399,6 +416,6 @@
     </div>
   </dialog>
 
-  <script src="v3home.js?v=20261209"></script>
+  <script src="v3home.js?v=20261212"></script>
 </body>
 </html>

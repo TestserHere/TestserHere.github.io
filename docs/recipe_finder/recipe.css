@@ -1,0 +1,78 @@
+/* Recipe Finder. Loaded after v3tools.css. */
+
+.rf-find { display: flex; flex-direction: column; gap: 16px; }
+.rf-find .panel { flex: none; gap: 12px; }
+
+.rf-search { display: flex; gap: 8px; }
+.rf-search .field { flex: 1; min-width: 0; background: var(--card); }
+.rf-search button { flex: none; padding: 11px 18px; border-radius: 12px; font-size: 16px; }
+
+.chip-remove { display: inline-flex; align-items: center; gap: 6px; background: var(--text); color: var(--bg); }
+.chip-remove span { font-size: 18px; line-height: 1; opacity: 0.7; }
+.chips .chip { background: var(--card); }
+.chips .chip[aria-pressed="true"], .chips .chip-remove { background: var(--text); color: var(--bg); }
+
+.rf-cuisine { display: flex; align-items: center; gap: 12px; }
+.rf-cuisine .field { flex: 1; min-width: 0; background: var(--card); }
+
+.rf-results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rf-status { min-height: 1.4em; margin: 0; color: var(--muted); font-size: 15px; }
+.rf-status.is-bad { color: var(--bad); }
+.rf-results-head .text-button { flex: none; padding: 4px; }
+
+.rf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.rf-card { display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 0; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); text-align: left; transition: transform 0.12s; }
+.rf-card:active { transform: scale(0.97); }
+.rf-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--fill); }
+.rf-card-text { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+.rf-card strong { font-size: 15px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.rf-card small { font-size: 13px; color: var(--muted); }
+.rf-card .rf-match { color: var(--good); font-weight: 600; }
+.rf-more { align-self: center; padding-inline: 28px; }
+
+.rf-empty { grid-column: 1 / -1; padding: 32px 16px; color: var(--muted); text-align: center; }
+
+/* One recipe */
+.rf-recipe { display: flex; flex-direction: column; gap: 16px; }
+.rf-recipe-bar { display: flex; justify-content: space-between; }
+.rf-recipe-bar .text-button { padding: 4px; font-size: 17px; }
+#save[aria-pressed="true"] { color: var(--red); font-weight: 600; }
+
+.rf-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.rf-hero img { display: block; width: 100%; max-height: 360px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: var(--fill); }
+.rf-hero-text { display: flex; flex-direction: column; gap: 12px; }
+.rf-hero h2 { margin: 0; font-size: clamp(26px, 6vw, 36px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.rf-hero .chip { cursor: default; }
+.rf-awake { padding: 12px 14px; border-radius: 14px; background: var(--card); font-size: 15px; }
+
+.rf-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.rf-body h3 { margin: 0; font-size: 19px; font-weight: 600; }
+
+.rf-ingredients { margin: 0; padding: 0; list-style: none; }
+.rf-ingredients li { border-bottom: 1px solid var(--line); }
+.rf-ingredients li:last-child { border-bottom: 0; }
+.rf-ingredients label { display: flex; align-items: center; gap: 12px; padding-block: 8px; cursor: pointer; }
+.rf-ingredients input { flex: none; width: 20px; height: 20px; accent-color: var(--good); }
+.rf-ingredients img { flex: none; width: 36px; height: 36px; object-fit: contain; }
+.rf-ingredients .rf-item { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rf-ingredients .rf-amount { flex: none; max-width: 45%; color: var(--muted); font-size: 15px; text-align: right; }
+.rf-ingredients input:checked ~ .rf-item, .rf-ingredients input:checked ~ .rf-amount { color: var(--muted); text-decoration: line-through; }
+
+.rf-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.rf-steps li { counter-increment: step; }
+.rf-steps button { display: flex; gap: 12px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; line-height: 1.5; text-align: left; }
+.rf-steps li:last-child button { border-bottom: 0; }
+.rf-steps button::before { content: counter(step); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--fill); font-size: 14px; font-weight: 700; }
+.rf-steps button[aria-pressed="true"] { color: var(--muted); }
+.rf-steps button[aria-pressed="true"]::before { content: "✓"; background: var(--good); color: #fff; }
+
+.rf-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.rf-links a { color: var(--link); text-decoration: none; }
+.rf-links a:hover { text-decoration: underline; }
+
+.rf-credit { margin-top: auto; text-align: center; }
+
+@media (min-width: 720px) {
+  .rf-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .rf-body { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+}

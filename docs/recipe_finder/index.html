@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Recipe Finder</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="recipe.css">
+</head>
+<body>
+  <main class="app app-wide">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>Recipe Finder</h1>
+      <p class="note">Find something to cook. Search for a dish, or start from what you already have.</p>
+    </header>
+
+    <!-- Finding recipes -->
+    <div class="rf-find" id="find">
+      <div class="tabs" role="tablist" aria-label="Ways to find a recipe">
+        <button type="button" role="tab" data-tab="search" aria-controls="panel-search">Dish</button>
+        <button type="button" role="tab" data-tab="fridge" aria-controls="panel-fridge">Ingredients</button>
+        <button type="button" role="tab" data-tab="browse" aria-controls="panel-browse">Browse</button>
+        <button type="button" role="tab" data-tab="saved" aria-controls="panel-saved">Saved</button>
+      </div>
+
+      <section class="panel" id="panel-search" role="tabpanel">
+        <form class="rf-search" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Dish name</label>
+          <input class="field" id="search-input" type="search" placeholder="Pasta, curry, pancakes…" autocomplete="off" enterkeyhint="search">
+          <button type="submit" class="primary">Search</button>
+        </form>
+      </section>
+
+      <section class="panel" id="panel-fridge" role="tabpanel" hidden>
+        <form class="rf-search" id="fridge-form">
+          <label class="sr-only" for="fridge-input">Ingredient</label>
+          <input class="field" id="fridge-input" type="text" list="ingredient-list" placeholder="Add an ingredient, like eggs" autocomplete="off" enterkeyhint="done">
+          <button type="submit" class="secondary">Add</button>
+        </form>
+        <datalist id="ingredient-list"></datalist>
+        <div class="chips" id="fridge-chips"></div>
+        <p class="note" id="fridge-note">Add up to three things you have. Recipes that use all of them come first.</p>
+      </section>
+
+      <section class="panel" id="panel-browse" role="tabpanel" hidden>
+        <div class="chips" id="categories" role="group" aria-label="Kinds of dish"></div>
+        <label class="rf-cuisine">
+          <span class="row-label">Cuisine</span>
+          <select class="field" id="cuisine">
+            <option value="">Pick a country</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel" id="panel-saved" role="tabpanel" hidden></section>
+
+      <div class="rf-results-head">
+        <p class="rf-status" id="status" role="status" aria-live="polite"></p>
+        <button type="button" class="text-button" id="surprise">Surprise me</button>
+      </div>
+      <div class="rf-grid" id="results"></div>
+      <button type="button" class="secondary rf-more" id="more" hidden>Show more</button>
+    </div>
+
+    <!-- One recipe -->
+    <article class="rf-recipe" id="recipe" hidden>
+      <div class="rf-recipe-bar">
+        <button type="button" class="text-button" id="back">&lsaquo; Back</button>
+        <button type="button" class="text-button" id="save" aria-pressed="false">Save</button>
+      </div>
+      <div class="rf-hero">
+        <img id="recipe-img" alt="">
+        <div class="rf-hero-text">
+          <h2 id="recipe-name"></h2>
+          <div class="chips" id="recipe-tags"></div>
+          <label class="check rf-awake" id="awake-row" hidden>
+            <span>Keep the screen on while I cook</span>
+            <input type="checkbox" id="awake">
+          </label>
+        </div>
+      </div>
+
+      <div class="rf-body">
+        <section class="group">
+          <div class="section-head">
+            <h3>Ingredients</h3>
+            <span class="note" id="have-count"></span>
+          </div>
+          <ul class="rf-ingredients" id="ingredients"></ul>
+        </section>
+
+        <section class="group">
+          <div class="section-head">
+            <h3>Method</h3>
+            <span class="note">Tap a step when it's done.</span>
+          </div>
+          <ol class="rf-steps" id="steps"></ol>
+          <div class="rf-links" id="links"></div>
+        </section>
+      </div>
+    </article>
+
+    <p class="note rf-credit">Recipes and pictures from TheMealDB, a free, open recipe collection.</p>
+  </main>
+
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="recipe.js"></script>
+</body>
+</html>

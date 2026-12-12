@@ -48,6 +48,8 @@
     { label: 'World Clock', href: 'world_clock/index.html', color: '#0284c7', icon: 'fa-earth-asia', cat: TOOLS },
     { label: 'Lyric Pad', href: 'lyric_pad/index.html', color: '#e11d48', icon: 'fa-pen-nib', cat: LEARN },
     { label: 'Day in History', href: 'on_this_day/index.html', color: '#ca8a04', icon: 'fa-calendar-day', cat: LEARN },
+    { label: 'Typing Race', href: 'typing_race/index.html', color: '#0f766e', icon: 'fa-keyboard', cat: GAMES },
+    { label: 'Recipe Finder', href: 'recipe_finder/index.html', color: '#ea580c', icon: 'fa-utensils', cat: LEARN },
     { label: 'Route Viewer', href: 'RouteViewer/index.html', color: '#16a34a', icon: 'fa-route', cat: MAPS },
     { label: 'Transport App', href: 'TransportApp/index.html', color: '#0ea5e9', icon: 'fa-bus', cat: MAPS },
     { label: 'Video Call', href: 'video_call/index.html', color: '#8b5cf6', icon: 'fa-video', cat: MEDIA },
@@ -113,7 +115,7 @@
   ];
 
   // Older projects are hidden from the site. Add a project's href here to show it again.
-  const SHOWN_PROJECTS = new Set(['dont_say_it_out/index.html', 'toolkit/index.html', 'class_toolkit/index.html', 'music_finder/index.html', 'make_24/index.html', 'perfect_second/index.html', 'zones/index.html', 'sudoku/index.html', 'book_finder/index.html', 'world_radio/index.html', 'wiki_race/index.html', 'geo_quiz/index.html', 'trivia_night/index.html', 'lyric_pad/index.html', 'on_this_day/index.html', 'word_ladder/index.html', 'higher_lower/index.html', 'guess_year/index.html', 'song_quiz/index.html', 'buzzer/index.html', 'dice/index.html', 'board_games/index.html', 'copy_cat/index.html', 'reaction_duel/index.html', 'code_breaker/index.html', 'categories/index.html', 'truth_or_dare/index.html', 'word_chain/index.html', 'twenty_questions/index.html', 'balloon_words/index.html', 'word_wheel/index.html', 'minesweeper/index.html', 'chess/index.html', 'score_keeper/index.html', 'world_clock/index.html']);
+  const SHOWN_PROJECTS = new Set(['dont_say_it_out/index.html', 'toolkit/index.html', 'class_toolkit/index.html', 'music_finder/index.html', 'make_24/index.html', 'perfect_second/index.html', 'zones/index.html', 'sudoku/index.html', 'book_finder/index.html', 'world_radio/index.html', 'wiki_race/index.html', 'geo_quiz/index.html', 'trivia_night/index.html', 'lyric_pad/index.html', 'on_this_day/index.html', 'word_ladder/index.html', 'higher_lower/index.html', 'guess_year/index.html', 'song_quiz/index.html', 'buzzer/index.html', 'dice/index.html', 'board_games/index.html', 'copy_cat/index.html', 'reaction_duel/index.html', 'code_breaker/index.html', 'categories/index.html', 'truth_or_dare/index.html', 'word_chain/index.html', 'twenty_questions/index.html', 'balloon_words/index.html', 'word_wheel/index.html', 'minesweeper/index.html', 'chess/index.html', 'score_keeper/index.html', 'world_clock/index.html', 'typing_race/index.html', 'recipe_finder/index.html']);
   const PROJECTS = ALL_PROJECTS.filter((project) => SHOWN_PROJECTS.has(project.href));
 
   const CITY = { name: 'Sydney', lat: -33.87, lon: 151.21, tz: 'Australia/Sydney' };
@@ -220,7 +222,7 @@
   const sheetFrame = $('sheet-frame');
   const isSheetEntry = () => Boolean(history.state && history.state.v3sheet);
 
-  function openSheet(href, label) {
+  function showInSheet(href, label, isRandom) {
     const url = encodeURI(href);
     const frame = el('iframe');
     frame.src = url;
@@ -229,6 +231,12 @@
     sheetFrame.replaceChildren(frame);
     $('sheet-title').textContent = label;
     $('sheet-newtab').href = url;
+    $('sheet-random').hidden = !isRandom;
+  }
+
+  function openSheet(href, label, isRandom) {
+    showInSheet(href, label, isRandom);
+    if (sheet.open) return; // already showing: swap the page, keep the one Back step
     sheet.showModal();
     history.pushState({ v3sheet: true }, '');
   }
@@ -252,10 +260,38 @@
     closeSheet();
   });
 
-  function openItem(href, label) {
+  function openItem(href, label, isRandom) {
     addRecent(href);
-    openSheet(href, label);
+    openSheet(href, label, isRandom);
   }
+
+  /* Random page: goes through every project once, in a shuffled order, before any comes round again. */
+  let randomBag = [];
+  let lastRandom = null;
+
+  function pickRandom() {
+    if (!randomBag.length) {
+      randomBag = PROJECTS.slice();
+      for (let i = randomBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [randomBag[i], randomBag[j]] = [randomBag[j], randomBag[i]];
+      }
+      // A new round never starts with the page just shown.
+      if (randomBag.length > 1 && randomBag[randomBag.length - 1] === lastRandom) {
+        randomBag.unshift(randomBag.pop());
+      }
+    }
+    lastRandom = randomBag.pop();
+    return lastRandom;
+  }
+
+  function openRandom() {
+    const item = pickRandom();
+    if (item) openItem(item.href, item.label, true);
+  }
+
+  document.querySelectorAll('[data-random]').forEach((button) => button.addEventListener('click', openRandom));
+  $('sheet-random').addEventListener('click', openRandom);
 
   // Ctrl/Cmd-click and middle-click keep their normal "open in a new tab" behaviour.
   document.addEventListener('click', (event) => {

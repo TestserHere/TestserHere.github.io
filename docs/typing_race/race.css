@@ -1,0 +1,45 @@
+/* Typing Race. Loaded after v3tools.css and v3games.css. */
+
+.tr-track { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 12px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); list-style: none; }
+.tr-lane { display: grid; grid-template-columns: minmax(84px, 28%) minmax(0, 1fr); align-items: center; gap: 10px; }
+.tr-name { display: flex; flex-direction: column; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.tr-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-name small { color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tr-road { position: relative; height: 38px; border-radius: 10px; background: var(--fill); overflow: hidden; }
+.tr-road::before { content: ""; position: absolute; left: 8px; right: 30px; top: 50%; border-top: 2px dashed var(--fill-strong); }
+.tr-road::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 14px; background: repeating-conic-gradient(var(--text) 0 25%, var(--card) 0 50%) 0 0 / 7px 7px; opacity: 0.75; }
+.tr-car { position: absolute; top: 50%; left: calc(var(--p, 0) * (100% - 44px)); z-index: 1; font-size: 26px; line-height: 1; transform: translateY(-50%) scaleX(-1); will-change: left; }
+.tr-lane.is-ghost .tr-car { opacity: 0.55; filter: grayscale(0.3); }
+.tr-lane.is-ghost .tr-name { color: var(--muted); }
+.tr-lane.is-you .tr-road { box-shadow: inset 0 0 0 2px var(--blue); }
+.tr-place { margin-left: 4px; color: var(--good); }
+.tr-empty { padding: 6px 2px; color: var(--muted); font-size: 14px; }
+
+.tr-live { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.tr-live strong { color: var(--text); font-size: 19px; }
+
+.tr-text-wrap { position: relative; }
+.tr-text { min-height: 6.6em; margin: 0; padding: 16px 18px; border-radius: 18px; background: var(--card); font-size: clamp(18px, 4.4vw, 22px); line-height: 1.65; overflow-wrap: break-word; -webkit-user-select: none; user-select: none; }
+.tr-text .done { color: var(--muted); }
+.tr-text .ok { color: var(--good); }
+.tr-text .bad { border-radius: 3px; background: rgba(215, 0, 21, 0.22); color: var(--bad); }
+.tr-text .here { border-radius: 3px; box-shadow: inset 0 -3px 0 var(--blue); }
+.tr-text .word-now { border-radius: 4px; background: rgba(0, 113, 227, 0.1); }
+.tr-text.is-waiting { color: var(--muted); }
+
+.tr-count { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 18px; background: color-mix(in srgb, var(--card) 82%, transparent); font-size: clamp(64px, 18vw, 110px); font-weight: 700; letter-spacing: -0.04em; animation: tr-pop 0.9s ease-out; }
+.tr-count.is-go { color: var(--good); }
+@keyframes tr-pop { from { transform: scale(1.25); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+
+.tr-input { width: 100%; padding: 14px 16px; border: 2px solid transparent; border-radius: 14px; background: var(--card); font-size: 20px; }
+.tr-input:focus { border-color: var(--blue); outline: none; }
+.tr-input.is-bad { border-color: var(--bad); background: rgba(215, 0, 21, 0.08); }
+.tr-input:disabled { opacity: 0.6; }
+
+#in-race { grid-auto-columns: auto; justify-content: center; }
+#in-race button { padding-inline: 28px; }
+
+.tr-setting { display: flex; flex-direction: column; gap: 6px; }
+.tr-setting + .tr-setting { margin-top: 4px; }
+#settings[aria-disabled="true"] .segmented { opacity: 0.5; pointer-events: none; }
+#forget { align-self: flex-start; padding-inline: 0; }

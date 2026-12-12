@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Typing Race</title>
+  <!-- GA4 tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9GT4E8Z0EL"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9GT4E8Z0EL');
+  </script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+  <link rel="stylesheet" href="../v3tools.css?v=20261209">
+  <link rel="stylesheet" href="../v3games.css?v=20261209">
+  <link rel="stylesheet" href="race.css">
+</head>
+<body>
+  <main class="app app-game">
+    <header class="app-head">
+      <a class="back-home" href="../index.html">&lsaquo; Home</a>
+      <h1>Typing Race</h1>
+      <p class="note">Type the text as fast as you can. Race the computer, or your own ghost.</p>
+    </header>
+
+    <div class="game-bar">
+      <span class="round-info">Best <strong id="best">–</strong></span>
+      <span class="round-info">Races <strong id="races">0</strong></span>
+    </div>
+
+    <ol class="tr-track" id="track" aria-label="Racers"></ol>
+
+    <div class="tr-live" aria-hidden="true">
+      <span><strong id="live-wpm">0</strong> wpm</span>
+      <span><strong id="live-acc">100</strong>% accurate</span>
+      <span><strong id="live-time">0:00</strong></span>
+    </div>
+
+    <div class="tr-text-wrap">
+      <p class="tr-text" id="text" aria-label="Text to type"></p>
+      <div class="tr-count" id="countdown" aria-live="assertive" hidden></div>
+    </div>
+
+    <label class="sr-only" for="type">Type here</label>
+    <input class="tr-input" id="type" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Press Start, then type here" disabled>
+
+    <div class="button-row" id="pre-race">
+      <button type="button" class="secondary" id="new-text">New text</button>
+      <button type="button" class="primary" id="start">Start</button>
+    </div>
+    <div class="button-row" id="in-race" hidden>
+      <button type="button" class="secondary" id="quit">Stop race</button>
+    </div>
+
+    <div class="result-banner" id="result" hidden>
+      <h2 id="result-title"></h2>
+      <div class="stats">
+        <div class="stat"><strong id="res-wpm">0</strong><span>words a minute</span></div>
+        <div class="stat"><strong id="res-acc">0%</strong><span>accuracy</span></div>
+        <div class="stat"><strong id="res-time">0:00</strong><span>time</span></div>
+      </div>
+      <p id="result-text"></p>
+      <div class="button-row">
+        <button type="button" class="secondary" id="again">Same text again</button>
+        <button type="button" class="primary" id="next">Next race</button>
+      </div>
+    </div>
+
+    <section class="group play-settings" id="settings">
+      <div class="tr-setting">
+        <span class="row-label">Race against</span>
+        <div class="segmented" id="opponents" role="group" aria-label="Race against">
+          <button type="button" data-value="ghost">My ghost</button>
+          <button type="button" data-value="cpu">Computer</button>
+          <button type="button" data-value="both">Both</button>
+          <button type="button" data-value="solo">Nobody</button>
+        </div>
+      </div>
+      <div class="tr-setting" id="ghost-setting">
+        <span class="row-label">Ghost</span>
+        <div class="segmented" id="ghost-kind" role="group" aria-label="Which ghost">
+          <button type="button" data-value="best">My best race</button>
+          <button type="button" data-value="last">My last race</button>
+        </div>
+        <p class="note" id="ghost-note"></p>
+      </div>
+      <div class="tr-setting" id="cpu-setting">
+        <span class="row-label">Computer speed</span>
+        <div class="segmented" id="level" role="group" aria-label="Computer speed">
+          <button type="button" data-value="slow">Slow</button>
+          <button type="button" data-value="medium">Medium</button>
+          <button type="button" data-value="fast">Fast</button>
+          <button type="button" data-value="pro">Pro</button>
+        </div>
+      </div>
+      <div class="tr-setting">
+        <span class="row-label">Text</span>
+        <div class="segmented" id="mode" role="group" aria-label="Text">
+          <button type="button" data-value="sentences">Sentences</button>
+          <button type="button" data-value="words">Common words</button>
+        </div>
+      </div>
+      <button type="button" class="text-button is-danger" id="forget">Forget my ghosts and best scores</button>
+    </section>
+  </main>
+
+  <script src="../v3tools.js?v=20261209"></script>
+  <script src="../v3keys.js?v=20261209"></script>
+  <script src="../v3play.js?v=20261209"></script>
+  <script src="texts.js"></script>
+  <script src="race.js"></script>
+  <script>window.V3Keys.howTo({"id": "typing-race", "title": "Typing Race", "steps": ["Press Start. After 3, 2, 1, type the text in the box as fast as you can.", "A word only counts once it's right. If a letter goes red, fix it with Backspace.", "Your car moves as you type. Get to the finish line first.", "Every race you finish is saved as a ghost. Pick My ghost to race against your best (or last) run, exactly as fast as you typed it.", "Same text again lets you race your ghost on the very same words."]});</script>
+</body>
+</html>
